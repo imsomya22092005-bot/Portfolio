@@ -1011,7 +1011,7 @@
         const updateWire = () => {
           frame = 0;
           const rect = section.getBoundingClientRect();
-          const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / rect.height));
+          const progress = Math.min(1, Math.max(0, (-rect.top + window.innerHeight * 0.15) / (rect.height - window.innerHeight + window.innerHeight * 0.15)));
           path.style.strokeDashoffset = String(length * (1 - progress));
         };
         const requestUpdate = () => {
