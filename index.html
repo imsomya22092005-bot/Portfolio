@@ -774,9 +774,7 @@
                 C760 1390 220 1380 220 1560
                 C220 1740 690 1760 690 1570
                 C690 1400 390 1410 390 1600
-                C390 1780 790 1800 790 1970
-                C790 2130 500 2140 500 2260
-                C500 2090 500 2135 500 2185" />
+                C390 1780 790 1800 790 1970" />
         </svg>
     </div>
 
@@ -1001,26 +999,58 @@
 
       (() => {
         const section = document.querySelector(".contact-scroll-story");
+        const svg = section?.querySelector(".contact-wire-svg");
         const path = section?.querySelector(".contact-wire-path");
-        if (!section || !path) return;
+        const orbit = section?.querySelector(".contact-orbit");
+        if (!section || !svg || !path || !orbit) return;
 
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = String(length);
-        path.style.strokeDashoffset = String(length);
-
+        let length = 0;
         let frame = 0;
+
+        const connectWireToOrbit = () => {
+          const svgRect = svg.getBoundingClientRect();
+          const orbitRect = orbit.getBoundingClientRect();
+
+          // Find the exact top-centre of the orbit in this SVG's coordinate space.
+          const targetX = ((orbitRect.left + orbitRect.width / 2 - svgRect.left) / svgRect.width) * 1000;
+          const targetY = ((orbitRect.top - svgRect.top) / svgRect.height) * 3000;
+
+          // Continue the final coil smoothly into the orbit's upper edge.
+          path.setAttribute(
+            "d",
+            `M500 520
+              C500 650 300 660 300 820
+              C300 980 700 980 700 810
+              C700 650 390 660 390 850
+              C390 1030 820 1020 820 1190
+              C820 1360 570 1370 570 1190
+              C570 1020 760 1040 760 1210
+              C760 1390 220 1380 220 1560
+              C220 1740 690 1760 690 1570
+              C690 1400 390 1410 390 1600
+              C390 1780 790 1800 790 1970
+              C790 2130 500 2140 ${targetX} ${targetY}`
+          );
+
+          length = path.getTotalLength();
+          path.style.strokeDasharray = String(length);
+          updateWire();
+        };
+
         const updateWire = () => {
           frame = 0;
           const rect = section.getBoundingClientRect();
           const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.92 - rect.top) / (rect.height + window.innerHeight * 0.08)));
           path.style.strokeDashoffset = String(length * (1 - progress));
         };
+
         const requestUpdate = () => {
           if (!frame) frame = window.requestAnimationFrame(updateWire);
         };
+
+        connectWireToOrbit();
         window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", requestUpdate);
-        updateWire();
+        window.addEventListener("resize", connectWireToOrbit);
       })();
     </script>
 
