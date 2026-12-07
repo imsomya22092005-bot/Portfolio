@@ -12,19 +12,35 @@
 <body>
 
     <div class="portfolio-opening" id="portfolio-opening" aria-label="Portfolio opening animation">
-        <svg viewBox="0 0 1400 430" role="img" aria-label="Portfolio">
+        <svg viewBox="0 0 1400 420" role="img" aria-label="Portfolio">
             <defs>
                 <linearGradient id="portfolio-reflection" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d8b384" stop-opacity=".48"/>
-                    <stop offset="100%" stop-color="#d8b384" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#e34d83" stop-opacity=".42"/>
+                    <stop offset="100%" stop-color="#e34d83" stop-opacity="0"/>
                 </linearGradient>
             </defs>
-            <text class="intro-word intro-outline" x="700" y="190" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
-            <text class="intro-word intro-fill" x="700" y="190" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
-            <text class="intro-word intro-reflection" x="700" y="230" transform="translate(0 420) scale(1 -1)" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+            <text class="intro-letter" x="260" y="210">P</text>
+            <text class="intro-letter" x="370" y="210">O</text>
+            <text class="intro-letter" x="480" y="210">R</text>
+            <text class="intro-letter" x="590" y="210">T</text>
+            <text class="intro-letter" x="700" y="210">F</text>
+            <text class="intro-letter" x="810" y="210">O</text>
+            <text class="intro-letter" x="920" y="210">L</text>
+            <text class="intro-letter" x="1030" y="210">I</text>
+            <text class="intro-letter" x="1140" y="210">O</text>
+            <g transform="translate(0 455) scale(1 -1)">
+            <text class="intro-reflection-letter" x="260" y="210">P</text>
+            <text class="intro-reflection-letter" x="370" y="210">O</text>
+            <text class="intro-reflection-letter" x="480" y="210">R</text>
+            <text class="intro-reflection-letter" x="590" y="210">T</text>
+            <text class="intro-reflection-letter" x="700" y="210">F</text>
+            <text class="intro-reflection-letter" x="810" y="210">O</text>
+            <text class="intro-reflection-letter" x="920" y="210">L</text>
+            <text class="intro-reflection-letter" x="1030" y="210">I</text>
+            <text class="intro-reflection-letter" x="1140" y="210">O</text>
+            </g>
         </svg>
     </div>
-
 
     <!--  NAVBAR  -->
 
@@ -1046,8 +1062,8 @@
         window.setTimeout(function () {
           intro.classList.add("is-leaving");
           document.body.classList.remove("portfolio-intro-active");
-          window.setTimeout(function () { intro.remove(); }, 950);
-        }, 5000);
+          window.setTimeout(function () { intro.remove(); }, 650);
+        }, 8000);
       })();
     </script>
 </body>
