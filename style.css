@@ -4923,3 +4923,33 @@ body.portfolio-intro-active { overflow: hidden; }
         stroke-width: 3.5;
     }
 }
+
+
+/* FINAL CONTACT JOIN: keep the wire visibly above the orbit rim */
+.contact-scroll-story .contact-wire-canvas {
+    z-index: 3;
+}
+.contact-scroll-story .contact-wire-svg {
+    overflow: visible;
+}
+.contact-scroll-story .contact-wire-path {
+    stroke: #d8b384;
+    stroke-width: 5;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 6px rgba(216,179,132,.45));
+}
+.contact-story-orbit {
+    z-index: 1;
+}
+.contact-story-orbit .contact-orbit {
+    z-index: 1;
+    background: radial-gradient(circle, rgba(216,179,132,.035), transparent 72%);
+}
+.contact-story-orbit .contact-orbit-link {
+    z-index: 4;
+}
+@media (max-width: 768px) {
+    .contact-scroll-story .contact-wire-path {
+        stroke-width: 4;
+    }
+}
