@@ -11,6 +11,21 @@
 
 <body>
 
+    <div class="portfolio-opening" id="portfolio-opening" aria-label="Portfolio opening animation">
+        <svg viewBox="0 0 1400 430" role="img" aria-label="Portfolio">
+            <defs>
+                <linearGradient id="portfolio-reflection" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d8b384" stop-opacity=".48"/>
+                    <stop offset="100%" stop-color="#d8b384" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <text class="intro-word intro-outline" x="700" y="190" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+            <text class="intro-word intro-fill" x="700" y="190" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+            <text class="intro-word intro-reflection" x="700" y="230" transform="translate(0 420) scale(1 -1)" textLength="1120" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+        </svg>
+    </div>
+
+
     <!--  NAVBAR  -->
 
     <nav class="navbar">
@@ -1022,6 +1037,19 @@
       })();
     </script>
 
+
+    <script>
+      (function () {
+        const intro = document.getElementById("portfolio-opening");
+        if (!intro) return;
+        document.body.classList.add("portfolio-intro-active");
+        window.setTimeout(function () {
+          intro.classList.add("is-leaving");
+          document.body.classList.remove("portfolio-intro-active");
+          window.setTimeout(function () { intro.remove(); }, 950);
+        }, 5000);
+      })();
+    </script>
 </body>
 
 </html>
