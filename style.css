@@ -4893,3 +4893,33 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-orbit-github { transform: rotate(120deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-120deg); }
     .contact-orbit-linkedin { transform: rotate(240deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-240deg); }
 }
+
+
+/* CONTACT WIRE CONNECTION REFINEMENT */
+.contact-scroll-story .contact-wire-canvas {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.contact-scroll-story .contact-wire-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.contact-scroll-story .contact-wire-path {
+    stroke-width: 4.5;
+}
+.contact-story-orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+.contact-story-orbit .contact-orbit {
+    position: relative;
+    z-index: 2;
+}
+@media (max-width: 768px) {
+    .contact-scroll-story .contact-wire-path {
+        stroke-width: 3.5;
+    }
+}
