@@ -4600,7 +4600,7 @@ body.portfolio-intro-active { overflow: hidden; }
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #fff9ed;
+    background: #17120f;
     opacity: 1;
     visibility: visible;
     transition: opacity 650ms ease, visibility 650ms ease;
@@ -4621,7 +4621,7 @@ body.portfolio-intro-active { overflow: hidden; }
     letter-spacing: -3px;
     text-anchor: middle;
     fill: transparent;
-    stroke: #e34d83;
+    stroke: #d8b384;
     stroke-width: 1.35;
     stroke-linejoin: round;
     stroke-dasharray: 650;
