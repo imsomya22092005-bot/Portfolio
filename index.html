@@ -778,34 +778,30 @@
  let active=0, timer=null;
  const positions=[
   {x:0,z:0,ry:0,s:1,o:1,b:0},
-  {x:92,z:-150,ry:-28,s:.78,o:.78,b:1},
-  {x:178,z:-360,ry:-42,s:.62,o:.42,b:2},
-  {x:-178,z:-360,ry:42,s:.62,o:.42,b:2},
-  {x:-92,z:-150,ry:28,s:.78,o:.78,b:1}
+  {x:108,z:-145,ry:-25,s:.78,o:.82,b:0},
+  {x:205,z:-300,ry:-38,s:.62,o:.5,b:1},
+  {x:-205,z:-300,ry:38,s:.62,o:.5,b:1},
+  {x:-108,z:-145,ry:25,s:.78,o:.82,b:0}
  ];
  function render(){
   slides.forEach((slide,i)=>{
    const offset=(i-active+slides.length)%slides.length;
    const p=positions[offset];
    slide.style.transform=`translate(-50%,-50%) translate3d(${p.x}%,0,${p.z}px) rotateY(${p.ry}deg) scale(${p.s})`;
-   slide.style.opacity=p.o;
+   slide.style.opacity=String(p.o);
    slide.style.filter=p.b?`blur(${p.b}px)`:"none";
-   slide.style.zIndex=String(10-p.b);
+   slide.style.zIndex=String(10-offset);
    slide.style.pointerEvents=offset===0?"auto":"none";
    slide.setAttribute("aria-hidden",offset===0?"false":"true");
   });
   if(counter) counter.textContent=String(active+1).padStart(2,"0")+" / 05";
  }
- function start(){stop();timer=window.setInterval(()=>{active=(active+1)%slides.length;render();},4200);}
- function stop(){if(timer) window.clearInterval(timer);timer=null;}
+ function advance(){active=(active+1)%slides.length;render();}
+ function start(){if(timer) window.clearInterval(timer);timer=window.setInterval(advance,3200);}
+ function stop(){if(timer){window.clearInterval(timer);timer=null;}}
  render();
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting) start(); else stop();
- }),{threshold:.18});
- observer.observe(section);
- section.addEventListener("mouseenter",stop);
- section.addEventListener("mouseleave",()=>{if(!document.hidden)start();});
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(section.getBoundingClientRect().top<innerHeight&&section.getBoundingClientRect().bottom>0)start();});
+ start();
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
 })();
 </script>
 
