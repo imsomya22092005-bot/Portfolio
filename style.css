@@ -6428,55 +6428,37 @@ body.portfolio-intro-active { overflow: hidden; }
 }
 
 
-/* ================= SKILLS: THE LEARNING ROADTRIP ================= */
-.skills-roadtrip{display:block!important;padding:clamp(78px,9vw,125px) 0 0!important;overflow:clip;background:radial-gradient(ellipse at 50% 20%,#fffdfb 0%,#f9edf0 52%,#f4e5ea 100%);color:#694d58}
-.roadtrip-intro{width:min(1120px,86%);margin:0 auto 30px;position:relative;z-index:2}
-.roadtrip-eyebrow{display:flex;align-items:center;gap:10px;color:#a87989;font:10px "Courier New",monospace;letter-spacing:2px}
-.roadtrip-eyebrow span{width:7px;height:7px;border-radius:50%;background:#c18b9a;box-shadow:0 0 0 5px #efdde3}
-.roadtrip-intro h2{margin:25px 0 10px;color:#654a56;font:500 clamp(44px,6.2vw,78px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em}
-.roadtrip-intro h2 em{color:#b77f91;font-weight:500}
-.roadtrip-intro>p:last-child{color:#a17f8b;font:italic 17px "Cormorant Garamond",Georgia,serif}
-.roadtrip-scroll{height:430vh;position:relative}
-.roadtrip-stage{height:100vh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 54%,rgba(255,255,255,.88),rgba(250,237,240,.26) 56%,transparent 78%)}
-.roadtrip-sky-glow{position:absolute;width:65vw;height:65vw;max-width:850px;max-height:850px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(229,195,207,.24),transparent 68%);pointer-events:none}
-.roadtrip-heading{position:absolute;top:8%;left:8%;right:8%;display:flex;justify-content:space-between;color:#b18b99;font:9px "Courier New",monospace;letter-spacing:2px}
-.roadtrip-world{position:absolute;inset:7% 0 5%;width:100%;height:88%;overflow:visible}
-.road-shadow{fill:none;stroke:rgba(111,72,91,.2);stroke-width:112;stroke-linecap:round;filter:blur(18px);transform:translateY(22px)}
-.road-edge{fill:none;stroke:#fff9f8;stroke-width:105;stroke-linecap:round;stroke-linejoin:round}
-.road-surface{fill:none;stroke:url(#roadSurface);stroke-width:88;stroke-linecap:round;stroke-linejoin:round}
-.road-center{fill:none;stroke:rgba(255,246,245,.75);stroke-width:3;stroke-dasharray:20 24;stroke-linecap:round}
-.road-scene{filter:drop-shadow(0 12px 10px rgba(112,69,89,.12))}
-.road-sign rect{filter:drop-shadow(0 7px 8px rgba(112,69,89,.13))}
-.road-sign text{font:700 15px "Courier New",monospace;letter-spacing:1px;fill:#93677c}
-.scene-symbol{font:700 28px monospace;fill:#b17c92}
-.roadtrip-car{transform-box:fill-box;transform-origin:center}
-.car-body{filter:drop-shadow(0 7px 4px rgba(87,54,70,.2))}
-.car-wheel{transform-box:fill-box;transform-origin:center;animation:carWheelSpin .55s linear infinite}
-@keyframes carWheelSpin{to{transform:rotate(360deg)}}
-.roadtrip-caption{position:absolute;left:8%;bottom:17%;z-index:4;max-width:360px;pointer-events:none}
-.roadtrip-caption>span{color:#ad7d90;font:10px "Courier New",monospace;letter-spacing:2px}
-.roadtrip-caption h3{margin:8px 0 0;color:#674b57;font:500 clamp(42px,5.5vw,68px)/.9 "Cormorant Garamond",Georgia,serif}
-.roadtrip-caption p{margin:9px 0 0;color:#9d7a87;font:italic 18px "Cormorant Garamond",Georgia,serif}
-.roadtrip-footer{position:absolute;left:8%;right:8%;bottom:5%;display:flex;justify-content:space-between;color:#b18b99;font:9px "Courier New",monospace;letter-spacing:1.7px}
-.roadtrip-progress{position:absolute;left:8%;right:8%;bottom:3%;height:2px;background:rgba(176,126,145,.25);overflow:hidden}
-.roadtrip-progress span{display:block;width:100%;height:100%;background:#b77f91;transform:scaleX(0);transform-origin:left;box-shadow:0 0 10px rgba(183,127,145,.5)}
+/* ================= GOAL PAGE: LEARN / BUILD / EXPLORE / CREATE ROADTRIP ================= */
+#goal .goal-roadtrip-scroll{height:350vh;position:relative;margin-top:30px}
+#goal .goal-roadtrip-stage{height:100vh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 54%,rgba(255,255,255,.88),rgba(250,237,240,.26) 56%,transparent 78%)}
+#goal .goal-roadtrip-heading{position:absolute;top:7%;left:6%;right:6%;display:flex;justify-content:space-between;color:#b18b99;font:9px "Courier New",monospace;letter-spacing:2px}
+#goal .goal-roadtrip-world{position:absolute;inset:7% 0 5%;width:100%;height:88%;overflow:visible}
+#goal .goal-road-shadow{fill:none;stroke:rgba(111,72,91,.2);stroke-width:112;stroke-linecap:round;filter:blur(18px);transform:translateY(22px)}
+#goal .goal-road-edge{fill:none;stroke:#fff9f8;stroke-width:105;stroke-linecap:round;stroke-linejoin:round}
+#goal .goal-road-surface{fill:none;stroke:url(#goalRoadSurface);stroke-width:88;stroke-linecap:round;stroke-linejoin:round}
+#goal .goal-road-center{fill:none;stroke:rgba(255,246,245,.75);stroke-width:3;stroke-dasharray:20 24;stroke-linecap:round}
+#goal .goal-road-scene{filter:drop-shadow(0 12px 10px rgba(112,69,89,.12))}
+#goal .goal-scene-symbol{font:700 28px monospace;fill:#b17c92}
+#goal .goal-road-sign rect{filter:drop-shadow(0 7px 8px rgba(112,69,89,.13))}
+#goal .goal-road-sign text{font:700 15px "Courier New",monospace;letter-spacing:1px;fill:#93677c}
+#goal .goal-car-wheel{transform-box:fill-box;transform-origin:center;animation:goalCarWheelSpin .55s linear infinite}
+@keyframes goalCarWheelSpin{to{transform:rotate(360deg)}}
+#goal .goal-roadtrip-caption{position:absolute;left:8%;bottom:13%;z-index:4;max-width:360px;pointer-events:none}
+#goal .goal-roadtrip-caption>span{color:#ad7d90;font:10px "Courier New",monospace;letter-spacing:2px}
+#goal .goal-roadtrip-caption h3{margin:8px 0 0;color:#674b57;font:500 clamp(42px,5.5vw,68px)/.9 "Cormorant Garamond",Georgia,serif}
+#goal .goal-roadtrip-caption p{margin:9px 0 0;color:#9d7a87;font:italic 18px "Cormorant Garamond",Georgia,serif}
+#goal .goal-roadtrip-footer{position:absolute;left:8%;right:8%;bottom:5%;display:flex;justify-content:space-between;color:#b18b99;font:9px "Courier New",monospace;letter-spacing:1.7px}
+#goal .goal-roadtrip-progress{position:absolute;left:8%;right:8%;bottom:3%;height:2px;background:rgba(176,126,145,.25);overflow:hidden}
+#goal .goal-roadtrip-progress span{display:block;width:100%;height:100%;background:#b77f91;transform:scaleX(0);transform-origin:left;box-shadow:0 0 10px rgba(183,127,145,.5)}
 @media(max-width:760px){
- .skills-roadtrip{padding-top:70px!important}
- .roadtrip-scroll{height:360vh}
- .roadtrip-stage{min-height:560px}
- .roadtrip-heading{top:5%;left:6%;right:6%;font-size:7px;letter-spacing:1px}
- .roadtrip-world{inset:12% -28% 17%;width:156%;height:72%}
- .roadtrip-caption{left:7%;bottom:13%;max-width:82%}
- .roadtrip-caption h3{font-size:48px}
- .roadtrip-caption p{font-size:16px}
- .roadtrip-footer{left:7%;right:7%;bottom:5%;font-size:7px;letter-spacing:1px}
- .roadtrip-progress{left:7%;right:7%;bottom:3%}
+ #goal .goal-roadtrip-scroll{height:320vh}
+ #goal .goal-roadtrip-stage{min-height:560px}
+ #goal .goal-roadtrip-heading{top:5%;left:6%;right:6%;font-size:7px;letter-spacing:1px}
+ #goal .goal-roadtrip-world{inset:12% -28% 17%;width:156%;height:72%}
+ #goal .goal-roadtrip-caption{left:7%;bottom:10%;max-width:82%}
+ #goal .goal-roadtrip-caption h3{font-size:48px}
+ #goal .goal-roadtrip-caption p{font-size:16px}
+ #goal .goal-roadtrip-footer{left:7%;right:7%;bottom:5%;font-size:7px;letter-spacing:1px}
+ #goal .goal-roadtrip-progress{left:7%;right:7%;bottom:3%}
 }
-@media(prefers-reduced-motion:reduce){.car-wheel{animation:none!important}}
-
-
-/* Nudge the journey caption lower so it clears the car's starting position */
-.skills-roadtrip .roadtrip-caption{bottom:14%}
-@media(max-width:760px){
-  .skills-roadtrip .roadtrip-caption{bottom:10%}
-}
+@media(prefers-reduced-motion:reduce){#goal .goal-car-wheel{animation:none!important}}
