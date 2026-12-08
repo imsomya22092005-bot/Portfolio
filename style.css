@@ -6012,7 +6012,7 @@ body.portfolio-intro-active { overflow: hidden; }
 /* ABOUT — SKIPER-STYLE AUTOMATIC 3D COVERFLOW */
 .about-carousel{position:relative;min-height:490px;margin:18px auto 0;perspective:1500px;perspective-origin:50% 42%;isolation:isolate}
 .about-carousel-track{position:relative;width:100%;height:420px;transform-style:preserve-3d}
-.about-carousel-slide{position:absolute!important;left:50%;top:50%;width:min(650px,68vw);height:350px;min-height:0!important;margin:0!important;padding:clamp(25px,4vw,48px)!important;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;transform-origin:center center;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity 1.05s ease,filter 1.05s ease;box-shadow:0 28px 70px rgba(111,69,85,.17)!important;border:1px solid rgba(184,117,139,.32);border-radius:5px}
+.about-carousel-slide{position:absolute!important;left:50%;top:50%;width:min(390px,38vw);height:410px;min-height:0!important;margin:0!important;padding:clamp(25px,3vw,40px)!important;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;transform-origin:center center;transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity 1.05s ease,filter 1.05s ease;box-shadow:0 28px 70px rgba(111,69,85,.17)!important;border:1px solid rgba(184,117,139,.32);border-radius:5px}
 .about-carousel-slide .about-handwritten{font-size:clamp(38px,5vw,62px)}
 .about-carousel-slide .about-intro-copy,.about-carousel-slide p{max-width:470px}
 .about-carousel-slide.about-note-learning{background:linear-gradient(135deg,#fffaf3,#f5e7e9)!important}
@@ -6021,15 +6021,15 @@ body.portfolio-intro-active { overflow: hidden; }
 .about-carousel-slide.about-society-card .about-society-top,.about-carousel-slide.about-society-card .about-society-foot{grid-column:1/-1}
 .about-carousel-slide.about-bottom-note{display:flex!important;align-items:center;justify-content:center;gap:18px;background:linear-gradient(135deg,#fffaf7,#f0dfe5);border:1px solid #e2c5cd}
 .about-carousel-slide.about-bottom-note p{font:500 clamp(22px,3vw,34px)/1.4 "Cormorant Garamond",Georgia,serif;color:#563f49}
-.about-carousel-caption{width:min(650px,68vw);margin:0 auto;display:flex;justify-content:space-between;color:#a36f80;font:10px "Courier New",monospace;letter-spacing:.16em}
+.about-carousel-caption{width:min(390px,38vw);margin:0 auto;display:flex;justify-content:space-between;color:#a36f80;font:10px "Courier New",monospace;letter-spacing:.16em}
 .about-carousel-counter{font-variant-numeric:tabular-nums}
 @media(max-width:700px){
  .about-carousel{min-height:475px;margin-top:12px;perspective:1050px}
  .about-carousel-track{height:420px}
- .about-carousel-slide{width:min(82vw,430px);height:350px;padding:25px!important}
+ .about-carousel-slide{width:min(76vw,350px);height:390px;padding:25px!important}
  .about-carousel-slide.about-society-card{display:flex!important}
  .about-carousel-slide.about-bottom-note p{font-size:22px}
- .about-carousel-caption{width:min(82vw,430px)}
+ .about-carousel-caption{width:min(76vw,350px)}
 }
 @media(prefers-reduced-motion:reduce){
  .about-carousel-slide{transition:none!important}
