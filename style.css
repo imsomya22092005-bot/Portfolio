@@ -4906,3 +4906,31 @@ body.portfolio-intro-active { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .contact-scroll-wire-path { stroke-dashoffset: 0 !important; }
 }
+
+
+/* Contact orbit centre identity */
+.contact-clean .contact-orbit-center {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: #f5efe7;
+}
+.contact-clean .contact-orbit-center span {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(54px, 7vw, 82px);
+    line-height: .9;
+    letter-spacing: -.07em;
+    color: #d8b384;
+    text-shadow: 0 0 28px rgba(216,179,132,.2);
+}
+.contact-clean .contact-orbit-center small {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: .28em;
+    color: rgba(245,239,231,.76);
+}
