@@ -4973,3 +4973,38 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-clean .contact-orbit-center span { font-size: clamp(48px, 13vw, 64px); }
     .contact-clean .contact-orbit-center small { font-size: 8px; letter-spacing: .18em; }
 }
+
+
+/* Contact identity sized to fill the inner circle without crowding it */
+.contact-clean .contact-orbit-center {
+    top: 50%;
+    left: 50%;
+    width: 58%;
+    min-height: 50%;
+    transform: translate(-50%, -50%);
+    gap: 10px;
+}
+.contact-clean .contact-orbit-center span {
+    font-size: clamp(76px, 9vw, 112px);
+    line-height: .82;
+    letter-spacing: -.075em;
+}
+.contact-clean .contact-orbit-center small {
+    margin-top: 0;
+    font-size: clamp(9px, 1vw, 12px);
+    letter-spacing: .2em;
+}
+@media (max-width: 768px) {
+    .contact-clean .contact-orbit-center {
+        width: 58%;
+        min-height: 50%;
+        gap: 8px;
+    }
+    .contact-clean .contact-orbit-center span {
+        font-size: clamp(62px, 17vw, 82px);
+    }
+    .contact-clean .contact-orbit-center small {
+        font-size: 9px;
+        letter-spacing: .16em;
+    }
+}
