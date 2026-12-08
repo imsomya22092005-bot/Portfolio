@@ -4697,10 +4697,14 @@ body.portfolio-intro-active { overflow: hidden; }
     overflow: clip;
     background: #17120f;
 }
+
+/* One SVG path spans the complete three-screen story. */
 .contact-scroll-story .contact-wire-canvas {
     position: absolute;
     inset: 0;
     z-index: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 .contact-scroll-story .contact-wire-svg {
@@ -4712,36 +4716,40 @@ body.portfolio-intro-active { overflow: hidden; }
 .contact-scroll-story .contact-wire-path {
     fill: none;
     stroke: #d8b384;
-    stroke-width: 5;
+    stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
-    filter: drop-shadow(0 0 7px rgba(216,179,132,.42)) drop-shadow(0 0 18px rgba(216,179,132,.16));
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 6px rgba(216,179,132,.32));
+    /* JS sets dash length and offset before the path can be seen. */
 }
-.contact-story-screen {
+
+/* Each stage is exactly one viewport tall. */
+.contact-scroll-story .contact-story-screen {
     position: relative;
     z-index: 1;
     width: 100%;
     height: 100vh;
     height: 100svh;
 }
-.contact-story-intro {
+.contact-scroll-story .contact-story-intro {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 24px;
 }
-.contact-title-wrap {
+.contact-scroll-story .contact-title-wrap {
     width: 100%;
     text-align: center;
     transform: translateY(-3vh);
 }
-.contact-title-wrap .section-number {
+.contact-scroll-story .contact-title-wrap .section-number {
     margin-bottom: 26px;
     color: rgba(216,179,132,.7);
     font: 12px/1.4 "Courier New", monospace;
     letter-spacing: .28em;
 }
-.contact-title-wrap h2 {
+.contact-scroll-story .contact-title-wrap h2 {
     margin: 0;
     color: #f5efe7;
     font-family: Georgia, "Times New Roman", serif;
@@ -4753,14 +4761,16 @@ body.portfolio-intro-active { overflow: hidden; }
     white-space: nowrap;
     text-shadow: 0 0 45px rgba(216,179,132,.08);
 }
-.contact-story-wire {
-    /* Deliberately empty. The wire alone occupies this entire viewport. */
+.contact-scroll-story .contact-story-wire {
+    /* Intentionally empty: only the continuously drawn coil appears here. */
 }
-.contact-story-orbit {
+.contact-scroll-story .contact-story-orbit {
     display: grid;
     place-items: center;
 }
-.contact-orbit {
+
+/* Social orbit and original brand image marks. */
+.contact-scroll-story .contact-orbit {
     --orbit-radius: min(22vw, 245px);
     position: relative;
     width: min(72vw, 560px);
@@ -4770,21 +4780,21 @@ body.portfolio-intro-active { overflow: hidden; }
     background: radial-gradient(circle, rgba(216,179,132,.075), rgba(216,179,132,.018) 48%, transparent 72%);
     box-shadow: 0 0 90px rgba(216,179,132,.075), inset 0 0 70px rgba(216,179,132,.045);
 }
-.contact-orbit::before,
-.contact-orbit-ring-inner {
+.contact-scroll-story .contact-orbit::before,
+.contact-scroll-story .contact-orbit-ring-inner {
     content: "";
     position: absolute;
     inset: 10%;
     border: 1px solid rgba(216,179,132,.2);
     border-radius: 50%;
 }
-.contact-orbit-ring-inner {
+.contact-scroll-story .contact-orbit-ring-inner {
     inset: 25%;
     border-style: dashed;
     opacity: .6;
     animation: contact-ring-spin 50s linear infinite;
 }
-.contact-orbit-link {
+.contact-scroll-story .contact-orbit-link {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -4797,10 +4807,10 @@ body.portfolio-intro-active { overflow: hidden; }
     text-decoration: none;
     z-index: 2;
 }
-.contact-orbit-email { animation: contact-orbit-email 24s linear infinite; }
-.contact-orbit-github { animation: contact-orbit-github 24s linear infinite; }
-.contact-orbit-linkedin { animation: contact-orbit-linkedin 24s linear infinite; }
-.contact-orbit-logo {
+.contact-scroll-story .contact-orbit-email { animation: contact-orbit-email 24s linear infinite; }
+.contact-scroll-story .contact-orbit-github { animation: contact-orbit-github 24s linear infinite; }
+.contact-scroll-story .contact-orbit-linkedin { animation: contact-orbit-linkedin 24s linear infinite; }
+.contact-scroll-story .contact-orbit-logo {
     display: grid;
     place-items: center;
     width: 88px;
@@ -4812,30 +4822,27 @@ body.portfolio-intro-active { overflow: hidden; }
     animation: contact-logo-spin 9s linear infinite;
     transition: box-shadow .3s ease, border-color .3s ease;
 }
-.contact-orbit-logo svg {
+.contact-scroll-story .contact-orbit-logo img {
+    display: block;
     width: 48px;
     height: 48px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 3.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    object-fit: contain;
 }
-.contact-orbit-github .contact-orbit-logo svg,
-.contact-orbit-linkedin .contact-orbit-logo svg {
-    fill: currentColor;
-    stroke: none;
+.contact-scroll-story .contact-orbit-email .contact-orbit-logo img {
+    width: 52px;
+    height: 52px;
 }
-.contact-orbit-link:hover .contact-orbit-logo,
-.contact-orbit-link:focus-visible .contact-orbit-logo {
+.contact-scroll-story .contact-orbit-link:hover .contact-orbit-logo,
+.contact-scroll-story .contact-orbit-link:focus-visible .contact-orbit-logo {
     border-color: #f5dfbd;
     box-shadow: 0 0 30px rgba(216,179,132,.55), 0 0 70px rgba(216,179,132,.22);
 }
-.contact-orbit-link:focus-visible {
+.contact-scroll-story .contact-orbit-link:focus-visible {
     outline: 1px solid #d8b384;
     outline-offset: 8px;
     border-radius: 50%;
 }
+
 @keyframes contact-ring-spin { to { transform: rotate(360deg); } }
 @keyframes contact-logo-spin {
     0% { transform: rotateY(0deg) rotateZ(0deg); }
@@ -4854,245 +4861,47 @@ body.portfolio-intro-active { overflow: hidden; }
     from { transform: rotate(240deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-240deg); }
     to { transform: rotate(600deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-600deg); }
 }
+
 @media (max-width: 768px) {
-    .contact-title-wrap h2 {
+    .contact-scroll-story .contact-title-wrap h2 {
         font-size: clamp(42px, 11vw, 78px);
         white-space: normal;
     }
-    .contact-title-wrap .section-number {
+    .contact-scroll-story .contact-title-wrap .section-number {
         font-size: 10px;
         margin-bottom: 20px;
     }
-    .contact-orbit {
+    .contact-scroll-story .contact-orbit {
         --orbit-radius: min(25vw, 145px);
         width: min(84vw, 380px);
     }
-    .contact-orbit-link {
+    .contact-scroll-story .contact-orbit-link {
         width: 86px;
         height: 86px;
         margin: -43px 0 0 -43px;
     }
-    .contact-orbit-logo {
+    .contact-scroll-story .contact-orbit-logo {
         width: 68px;
         height: 68px;
     }
-    .contact-orbit-logo svg {
+    .contact-scroll-story .contact-orbit-logo img {
         width: 38px;
         height: 38px;
     }
-}
-@media (prefers-reduced-motion: reduce) {
-    .contact-orbit-ring-inner,
-    .contact-orbit-email,
-    .contact-orbit-github,
-    .contact-orbit-linkedin,
-    .contact-orbit-logo {
-        animation: none !important;
-    }
-    .contact-orbit-email { transform: translateY(calc(-1 * var(--orbit-radius))); }
-    .contact-orbit-github { transform: rotate(120deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-120deg); }
-    .contact-orbit-linkedin { transform: rotate(240deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-240deg); }
-}
-
-
-/* CONTACT WIRE CONNECTION REFINEMENT */
-.contact-scroll-story .contact-wire-canvas {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-.contact-scroll-story .contact-wire-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-.contact-scroll-story .contact-wire-path {
-    stroke-width: 4.5;
-}
-.contact-story-orbit {
-    position: relative;
-    display: grid;
-    place-items: center;
-}
-.contact-story-orbit .contact-orbit {
-    position: relative;
-    z-index: 2;
-}
-@media (max-width: 768px) {
-    .contact-scroll-story .contact-wire-path {
-        stroke-width: 3.5;
-    }
-}
-
-
-/* FINAL CONTACT JOIN: keep the wire visibly above the orbit rim */
-.contact-scroll-story .contact-wire-canvas {
-    z-index: 3;
-}
-.contact-scroll-story .contact-wire-svg {
-    overflow: visible;
-}
-.contact-scroll-story .contact-wire-path {
-    stroke: #d8b384;
-    stroke-width: 5;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 6px rgba(216,179,132,.45));
-}
-.contact-story-orbit {
-    z-index: 1;
-}
-.contact-story-orbit .contact-orbit {
-    z-index: 1;
-    background: radial-gradient(circle, rgba(216,179,132,.035), transparent 72%);
-}
-.contact-story-orbit .contact-orbit-link {
-    z-index: 4;
-}
-@media (max-width: 768px) {
-    .contact-scroll-story .contact-wire-path {
-        stroke-width: 4;
-    }
-}
-
-
-/* Official brand marks inside the contact orbit */
-.contact-orbit-logo img {
-    display: block;
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-}
-.contact-orbit-email .contact-orbit-logo img {
-    width: 52px;
-    height: 52px;
-}
-@media (max-width: 768px) {
-    .contact-orbit-logo img {
-        width: 38px;
-        height: 38px;
-    }
-    .contact-orbit-email .contact-orbit-logo img {
+    .contact-scroll-story .contact-orbit-email .contact-orbit-logo img {
         width: 42px;
         height: 42px;
     }
 }
-
-
-/* BRAIDED GOLD ROPE — layered cord, not a thin wire */
-.contact-scroll-story .contact-wire-svg {
-    overflow: visible;
-}
-.contact-scroll-story .contact-rope-layer {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-    pointer-events: none;
-}
-.contact-scroll-story .contact-rope-shadow {
-    stroke: #75502e;
-    stroke-width: 16;
-    filter: drop-shadow(0 2px 5px rgba(0,0,0,.65));
-}
-.contact-scroll-story .contact-wire-path {
-    stroke: #d6a968;
-    stroke-width: 12;
-    filter: drop-shadow(0 0 7px rgba(216,179,132,.42));
-}
-.contact-scroll-story .contact-rope-braid {
-    stroke: #f7dfb8;
-    stroke-width: 3;
-    stroke-dasharray: 7 9;
-    opacity: .95;
-    filter: drop-shadow(0 0 2px rgba(255,232,190,.45));
-}
-@media (max-width: 768px) {
-    .contact-scroll-story .contact-rope-shadow { stroke-width: 13; }
-    .contact-scroll-story .contact-wire-path { stroke-width: 9; }
-    .contact-scroll-story .contact-rope-braid { stroke-width: 2.4; }
-}
-
-
-/* CONTACT WIRE — ONE CONTINUOUS, SMOOTH GOLDEN COIL */
-.contact-scroll-story .contact-wire-canvas {
-    z-index: 2;
-    overflow: visible;
-}
-.contact-scroll-story .contact-wire-svg {
-    overflow: visible;
-}
-.contact-scroll-story .contact-rope-layer {
-    fill: none !important;
-    stroke-linecap: round !important;
-    stroke-linejoin: round !important;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-}
-.contact-scroll-story .contact-rope-shadow {
-    stroke: #d8b384 !important;
-    stroke-width: 7px !important;
-    opacity: .22;
-    filter: drop-shadow(0 0 8px rgba(216,179,132,.22));
-}
-.contact-scroll-story .contact-wire-path {
-    stroke: #d8b384 !important;
-    stroke-width: 3.1px !important;
-    opacity: 1;
-    filter: drop-shadow(0 0 5px rgba(216,179,132,.48));
-}
-.contact-scroll-story .contact-rope-braid {
-    stroke: #f5dfbd !important;
-    stroke-width: 1px !important;
-    stroke-dasharray: none !important;
-    opacity: .72;
-    filter: none;
-}
-.contact-story-orbit {
-    z-index: 1;
-}
-@media (max-width: 768px) {
-    .contact-scroll-story .contact-rope-shadow { stroke-width: 5.5px !important; }
-    .contact-scroll-story .contact-wire-path { stroke-width: 2.6px !important; }
-    .contact-scroll-story .contact-rope-braid { stroke-width: .8px !important; }
-}
-
-
-/* SCROLL-DRAW: the rope is hidden until JS measures its real SVG length */
-.contact-scroll-story .contact-wire-canvas {
-    visibility: hidden;
-}
-.contact-scroll-story.contact-rope-ready .contact-wire-canvas {
-    visibility: visible;
-}
-.contact-scroll-story .contact-rope-shadow,
-.contact-scroll-story .contact-wire-path {
-    stroke-dasharray: var(--rope-length) !important;
-    stroke-dashoffset: var(--rope-offset) !important;
-    transition: none !important;
-}
-.contact-scroll-story .contact-rope-braid {
-    display: none !important;
-}
-
-
-/* CONTACT — single stroke, drawn from below the heading as the user scrolls */
-.contact-scroll-story .contact-rope-shadow,
-.contact-scroll-story .contact-rope-braid {
-    display: none !important;
-}
-.contact-scroll-story .contact-wire-path {
-    display: block !important;
-    fill: none !important;
-    stroke: #d8b384 !important;
-    stroke-width: 4px !important;
-    stroke-linecap: round !important;
-    stroke-linejoin: round !important;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-    vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 6px rgba(216,179,132,.35));
-}
-@media (max-width: 768px) {
-    .contact-scroll-story .contact-wire-path { stroke-width: 3px !important; }
+@media (prefers-reduced-motion: reduce) {
+    .contact-scroll-story .contact-orbit-ring-inner,
+    .contact-scroll-story .contact-orbit-email,
+    .contact-scroll-story .contact-orbit-github,
+    .contact-scroll-story .contact-orbit-linkedin,
+    .contact-scroll-story .contact-orbit-logo {
+        animation: none !important;
+    }
+    .contact-scroll-story .contact-orbit-email { transform: translateY(calc(-1 * var(--orbit-radius))); }
+    .contact-scroll-story .contact-orbit-github { transform: rotate(120deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-120deg); }
+    .contact-scroll-story .contact-orbit-linkedin { transform: rotate(240deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-240deg); }
 }
