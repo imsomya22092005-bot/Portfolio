@@ -6048,3 +6048,17 @@ body.portfolio-intro-active { overflow: hidden; }
   font-size:clamp(8px,1vw,10px);letter-spacing:.025em;line-height:1.45;
 }
 .about-carousel-slide .about-signoff span{flex:0 0 auto;}
+
+
+/* Closing thought is a page-level note below the carousel */
+.about-closing-note{
+  width:min(760px,90%);
+  margin:34px auto 0;
+  text-align:center;
+  color:#725c65;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(22px,2.8vw,32px);
+  line-height:1.35;
+}
+.about-closing-note p{margin:0;}
+.about-closing-note em{color:#a7657c;font-weight:500;}
