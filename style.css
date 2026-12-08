@@ -6102,6 +6102,7 @@ body.portfolio-intro-active { overflow: hidden; }
   display:block;isolation:isolate;
 }
 .skill-dream span{position:absolute;display:block;box-sizing:border-box}
+.skills-container .skill .skill-dream span{width:auto;height:auto;min-width:0;min-height:0;padding:0;border:0;border-radius:initial;color:inherit;font-size:inherit;letter-spacing:normal;display:block;}
 .skill-dream::before{
   content:"";position:absolute;left:18%;right:8%;bottom:8px;height:24px;
   border-radius:50%;background:rgba(147,91,115,.15);filter:blur(13px);
