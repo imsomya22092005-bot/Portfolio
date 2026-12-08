@@ -191,102 +191,41 @@
 </section>
 
 <!-- ================= EDUCATION ================= -->
+<section class="education education-chapters" id="education">
+ <div class="education-inner">
+  <header class="education-heading">
+   <div><p class="education-eyebrow"><span></span> THE LEARNING JOURNEY</p><h2>Every chapter<br><em>shapes the next.</em></h2></div>
+   <p class="education-heading-note">Not just places I've studied.<br>Milestones that brought me here.</p>
+  </header>
+  <div class="education-timeline">
+   <div class="education-spine" aria-hidden="true"><span class="education-spine-progress"></span></div>
+   <article class="education-chapter education-chapter-current">
+    <div class="education-marker"><span>NOW</span></div>
+    <div class="education-chapter-content">
+     <div class="education-chapter-top"><span class="education-chapter-label">CHAPTER 03 <i>·</i> CURRENTLY</span><span class="education-chapter-years">2025 — 2029</span></div>
+     <div class="education-current-layout">
+      <div class="education-current-copy"><p class="education-overline">THE BIGGER PICTURE</p><h3>Bachelor of<br><em>Technology.</em></h3><p class="education-stream">Computer Science &amp; Engineering</p><p class="education-institute">Ajay Kumar Garg Engineering College</p></div>
+      <div class="education-orbit-art" aria-hidden="true"><span class="education-orbit-ring education-orbit-ring-one"></span><span class="education-orbit-ring education-orbit-ring-two"></span><span class="education-orbit-core">CSE</span><span class="education-orbit-caption">LEARNING IN<br>PROGRESS</span></div>
+     </div>
+     <div class="education-chapter-footer"><span>01 / THE PRESENT</span><span>IN PROGRESS ↗</span></div>
+    </div>
+   </article>
+   <article class="education-chapter education-chapter-school education-chapter-twelve">
+    <div class="education-marker"><span>02</span></div><div class="education-school-date"><span>2023</span><i>—</i><span>2024</span></div>
+    <div class="education-school-copy"><span class="education-chapter-label">CHAPTER 02 <i>·</i> THE FOUNDATION</span><h3>Higher Secondary<br><em>Education.</em></h3><p>Science &amp; Mathematics</p><strong>Bright Carrier School</strong></div>
+    <div class="education-school-aside" aria-hidden="true"><span>12</span><small>GRADE</small></div>
+   </article>
+   <article class="education-chapter education-chapter-school education-chapter-ten">
+    <div class="education-marker"><span>01</span></div><div class="education-school-date"><span>2021</span><i>—</i><span>2022</span></div>
+    <div class="education-school-copy"><span class="education-chapter-label">CHAPTER 01 <i>·</i> THE BEGINNING</span><h3>Secondary<br><em>Education.</em></h3><p>A strong academic foundation</p><strong>St.Peter's School</strong></div>
+    <div class="education-school-aside education-school-aside-ten" aria-hidden="true"><span>10</span><small>GRADE</small></div>
+   </article>
+  </div>
+  <div class="education-end-note"><span></span><p>And the story is still being written.</p><span></span></div>
+ </div>
+</section>
 
-    <section class="education" id="education">
-
-        <div class="section-heading">
-
-            <div class="section-number">
-                02 — EDUCATION
-            </div>
-
-            <h2>
-                Where I'm learning.
-            </h2>
-
-        </div>
-
-        <!-- B.Tech -->
-
-        <div class="education-card">
-
-            <div class="education-year">
-                2025 — 2029
-            </div>
-
-            <div class="education-info">
-
-                <h3>
-                    Bachelor of Technology
-                </h3>
-
-                <p class="degree">
-                    Computer Science & Engineering
-                </p>
-
-                <p>
-                    Ajay Kumar Garg Engineering College
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- CLASS 12 -->
-
-        <div class="education-card">
-
-            <div class="education-year">
-                2023-2024
-            </div>
-
-            <div class="education-info">
-
-                <h3>
-                    Higher Secondary Education
-                </h3>
-
-                <p class="degree">
-                    Completed school education with a focus on Science and Mathematics.
-                </p>
-
-                <p>
-                    Bright Carrier School
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- CLASS 10 -->
-
-        <div class="education-card">
-
-            <div class="education-year">
-                2021-2022
-            </div>
-
-            <div class="education-info">
-
-                <h3>
-                    Secondary Education
-                </h3>
-
-                <p class="degree">
-                    Completed Class 10 with a strong academic foundation
-                </p>
-
-                <p>
-                    St.Peter's School
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= GOAL ================= -->
+<!-- ================= GOAL ================= -->
 
     <section class="goal" id="goal">
 
@@ -882,6 +821,32 @@
         observer.observe(section);
       })();
     </script>
+
+
+<!-- AUTOMATIC EDUCATION CHAPTER REVEAL -->
+<script>
+(() => {
+ const section=document.querySelector(".education-chapters");
+ if(!section||!("IntersectionObserver" in window)) return;
+ const chapters=[...section.querySelectorAll(".education-chapter")];
+ const progress=section.querySelector(".education-spine-progress");
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ let entered=false;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting&&!entered){
+   entered=true; section.classList.remove("education-is-revealing");
+   chapters.forEach((item,i)=>item.style.animationDelay=(i*360)+"ms");
+   void section.offsetWidth; section.classList.add("education-is-revealing");
+   if(progress) progress.style.transform="scaleY(1)";
+  } else if(!entry.isIntersecting&&entered){
+   entered=false; section.classList.remove("education-is-revealing");
+   chapters.forEach(item=>item.style.animationDelay="");
+   if(progress) progress.style.transform="scaleY(0)";
+  }
+ }),{threshold:.12});
+ observer.observe(section);
+})();
+</script>
 
 </body>
 
