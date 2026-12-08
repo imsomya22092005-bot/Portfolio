@@ -149,43 +149,42 @@
             <p class="about-heading-aside">A little about the person<br>behind the projects.</p>
         </div>
 
-        <div class="about-archive-grid">
-            <article class="about-intro-card">
-                <span class="about-card-label">01 / THE PERSON</span>
-                <p class="about-handwritten">Hey, I'm Somya<span>.</span></p>
-                <p class="about-intro-copy">A Computer Science student who likes making things, asking too many questions, and seeing an idea slowly turn into something real.</p>
-                <div class="about-signoff">Currently figuring it all out <span>↗</span></div>
-                <span class="about-tape about-tape-one" aria-hidden="true"></span>
-            </article>
-
-            <article class="about-note-card about-note-learning">
-                <span class="about-note-index">02</span>
-                <span class="about-note-kicker">WHAT I'M INTO</span>
-                <h3>Curious by<br>default.</h3>
-                <p>Web development, thoughtful design, new tools, and understanding what happens behind the screen.</p>
-                <span class="about-note-doodle" aria-hidden="true">〰</span>
-            </article>
-
-            <article class="about-note-card about-note-building">
-                <span class="about-note-index">03</span>
-                <span class="about-note-kicker">THE WAY I LEARN</span>
-                <h3>Try it.<br>Break it. Fix it.</h3>
-                <p>Most of my learning happens while building projects, testing ideas, and finding my way through the bugs.</p>
-                <span class="about-note-stamp">IN<br>PROGRESS</span>
-            </article>
-
-            <article class="about-society-card">
-                <div class="about-society-top"><span>OUTSIDE THE EDITOR</span><span>✦</span></div>
-                <h3>Better<br>together.</h3>
-                <p>Being part of Team Conatus, my college's technical society, gives me room to collaborate, explore, and learn alongside people who enjoy building things too.</p>
-                <span class="about-society-foot">COLLABORATE · EXPLORE · GROW</span>
-            </article>
-
-            <div class="about-bottom-note">
-                <span class="about-bottom-mark">“</span>
-                <p>Not in a rush to have it all figured out.<br><em>Just excited to see what I can make next.</em></p>
-                <span class="about-bottom-scribble" aria-hidden="true">✳</span>
+        <div class="about-carousel" aria-label="About Somya 3D carousel">
+            <div class="about-carousel-track">
+                <article class="about-intro-card about-carousel-slide">
+                    <span class="about-card-label">01 / THE PERSON</span>
+                    <p class="about-handwritten">Hey, I'm Somya<span>.</span></p>
+                    <p class="about-intro-copy">A Computer Science student who likes making things, asking too many questions, and seeing an idea slowly turn into something real.</p>
+                    <div class="about-signoff">Currently figuring it all out <span>↗</span></div>
+                    <span class="about-tape about-tape-one" aria-hidden="true"></span>
+                </article>
+                <article class="about-note-card about-note-learning about-carousel-slide">
+                    <span class="about-note-index">02</span>
+                    <span class="about-note-kicker">WHAT I'M INTO</span>
+                    <h3>Curious by<br>default.</h3>
+                    <p>Web development, thoughtful design, new tools, and understanding what happens behind the screen.</p>
+                    <span class="about-note-doodle" aria-hidden="true">〰</span>
+                </article>
+                <article class="about-note-card about-note-building about-carousel-slide">
+                    <span class="about-note-index">03</span>
+                    <span class="about-note-kicker">THE WAY I LEARN</span>
+                    <h3>Try it.<br>Break it. Fix it.</h3>
+                    <p>Most of my learning happens while building projects, testing ideas, and finding my way through the bugs.</p>
+                    <span class="about-note-stamp">IN<br>PROGRESS</span>
+                </article>
+                <article class="about-society-card about-carousel-slide">
+                    <div class="about-society-top"><span>OUTSIDE THE EDITOR</span><span>✦</span></div>
+                    <h3>Better<br>together.</h3>
+                    <p>Being part of Team Conatus, my college's technical society, gives me room to collaborate, explore, and learn alongside people who enjoy building things too.</p>
+                    <span class="about-society-foot">COLLABORATE · EXPLORE · GROW</span>
+                </article>
+                <div class="about-bottom-note about-carousel-slide">
+                    <span class="about-bottom-mark">“</span>
+                    <p>Not in a rush to have it all figured out.<br><em>Just excited to see what I can make next.</em></p>
+                    <span class="about-bottom-scribble" aria-hidden="true">✳</span>
+                </div>
             </div>
+            <div class="about-carousel-caption"><span> A LITTLE ABOUT ME </span><span class="about-carousel-counter">01 / 05</span></div>
         </div>
     </div>
 </section>
@@ -768,48 +767,47 @@
       })();
     </script>
 
-    <!-- AUTOMATIC ABOUT CARD REVEAL -->
-    <script>
-      (() => {
-        const section = document.querySelector(".about-archive");
-        if (!section || !("IntersectionObserver" in window)) return;
-
-        const cards = [
-          section.querySelector(".about-intro-card"),
-          section.querySelector(".about-note-learning"),
-          section.querySelector(".about-note-building"),
-          section.querySelector(".about-society-card"),
-          section.querySelector(".about-bottom-note")
-        ].filter(Boolean);
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const replay = () => {
-          section.classList.remove("about-cards-playing");
-          cards.forEach(card => { card.style.animationDelay = ""; });
-          void section.offsetWidth;
-          cards.forEach((card, index) => {
-            card.style.animationDelay = (index * 420) + "ms";
-          });
-          section.classList.add("about-cards-playing");
-        };
-
-        let hasEntered = false;
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && !hasEntered) {
-              hasEntered = true;
-              replay();
-            } else if (!entry.isIntersecting && hasEntered) {
-              hasEntered = false;
-              section.classList.remove("about-cards-playing");
-            }
-          });
-        }, { threshold: 0.18 });
-
-        observer.observe(section);
-      })();
-    </script>
+    <!-- AUTOMATIC ABOUT 3D CAROUSEL -->
+<script>
+(() => {
+ const section=document.querySelector(".about-archive");
+ const track=section?.querySelector(".about-carousel-track");
+ const slides=track?[...track.querySelectorAll(".about-carousel-slide")]:[];
+ const counter=section?.querySelector(".about-carousel-counter");
+ if(!section||!track||slides.length!==5) return;
+ let active=0, timer=null;
+ const positions=[
+  {x:0,z:0,ry:0,s:1,o:1,b:0},
+  {x:74,z:-150,ry:-28,s:.78,o:.78,b:1},
+  {x:112,z:-360,ry:-42,s:.62,o:.42,b:2},
+  {x:-112,z:-360,ry:42,s:.62,o:.42,b:2},
+  {x:-74,z:-150,ry:28,s:.78,o:.78,b:1}
+ ];
+ function render(){
+  slides.forEach((slide,i)=>{
+   const offset=(i-active+slides.length)%slides.length;
+   const p=positions[offset];
+   slide.style.transform=`translate(-50%,-50%) translate3d(${p.x}%,0,${p.z}px) rotateY(${p.ry}deg) scale(${p.s})`;
+   slide.style.opacity=p.o;
+   slide.style.filter=p.b?`blur(${p.b}px)`:"none";
+   slide.style.zIndex=String(10-p.b);
+   slide.style.pointerEvents=offset===0?"auto":"none";
+   slide.setAttribute("aria-hidden",offset===0?"false":"true");
+  });
+  if(counter) counter.textContent=String(active+1).padStart(2,"0")+" / 05";
+ }
+ function start(){stop();timer=window.setInterval(()=>{active=(active+1)%slides.length;render();},4200);}
+ function stop(){if(timer) window.clearInterval(timer);timer=null;}
+ render();
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting) start(); else stop();
+ }),{threshold:.18});
+ observer.observe(section);
+ section.addEventListener("mouseenter",stop);
+ section.addEventListener("mouseleave",()=>{if(!document.hidden)start();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(section.getBoundingClientRect().top<innerHeight&&section.getBoundingClientRect().bottom>0)start();});
+})();
+</script>
 
 
 <!-- AUTOMATIC EDUCATION CHAPTER REVEAL -->
