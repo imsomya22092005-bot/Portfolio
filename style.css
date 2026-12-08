@@ -6037,3 +6037,14 @@ body.portfolio-intro-active { overflow: hidden; }
 
 /* Remove the thin decorative underline from the carousel card */
 .about-carousel-slide.about-note-building::after{display:none!important;content:none!important;}
+
+
+/* About carousel: keep the footer copy safely inside the portrait card */
+.about-carousel-slide.about-intro-card{box-sizing:border-box;min-width:0;}
+.about-carousel-slide .about-signoff{
+  left:22px!important;right:22px!important;bottom:20px!important;
+  min-width:0;max-width:calc(100% - 44px);gap:8px;
+  flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;
+  font-size:clamp(8px,1vw,10px);letter-spacing:.025em;line-height:1.45;
+}
+.about-carousel-slide .about-signoff span{flex:0 0 auto;}
