@@ -4976,3 +4976,38 @@ body.portfolio-intro-active { overflow: hidden; }
         height: 42px;
     }
 }
+
+
+/* BRAIDED GOLD ROPE — layered cord, not a thin wire */
+.contact-scroll-story .contact-wire-svg {
+    overflow: visible;
+}
+.contact-scroll-story .contact-rope-layer {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+.contact-scroll-story .contact-rope-shadow {
+    stroke: #75502e;
+    stroke-width: 16;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.65));
+}
+.contact-scroll-story .contact-wire-path {
+    stroke: #d6a968;
+    stroke-width: 12;
+    filter: drop-shadow(0 0 7px rgba(216,179,132,.42));
+}
+.contact-scroll-story .contact-rope-braid {
+    stroke: #f7dfb8;
+    stroke-width: 3;
+    stroke-dasharray: 7 9;
+    opacity: .95;
+    filter: drop-shadow(0 0 2px rgba(255,232,190,.45));
+}
+@media (max-width: 768px) {
+    .contact-scroll-story .contact-rope-shadow { stroke-width: 13; }
+    .contact-scroll-story .contact-wire-path { stroke-width: 9; }
+    .contact-scroll-story .contact-rope-braid { stroke-width: 2.4; }
+}
