@@ -760,25 +760,15 @@
 
     <!-- ================= CONTACT ================= -->
 
-<section class="contact contact-scroll-story" id="contact">
-    <div class="contact-wire-canvas" aria-hidden="true">
-        <svg class="contact-wire-svg" viewBox="0 0 1000 3000" preserveAspectRatio="none">
-            <path class="contact-wire-path" d="" />
-        </svg>
-    </div>
-
-    <div class="contact-story-screen contact-story-intro">
+<section class="contact contact-clean" id="contact">
+    <div class="contact-clean-heading">
         <div class="contact-title-wrap">
             <p class="section-number">06 — CONTACT</p>
             <h2>LET'S CONNECT</h2>
         </div>
     </div>
 
-    <div class="contact-story-screen contact-story-wire" aria-label="A winding golden wire continues down the page">
-        <!-- Intentionally empty: the animated wire is the only element on this screen. -->
-    </div>
-
-    <div class="contact-story-screen contact-story-orbit">
+    <div class="contact-clean-orbit">
         <div class="contact-orbit" aria-label="Contact links">
             <div class="contact-orbit-ring contact-orbit-ring-inner" aria-hidden="true"></div>
             <a class="contact-orbit-link contact-orbit-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=imsomya22092005@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email">
@@ -986,61 +976,7 @@
         updateCount();
       })();
 
-      (() => {
-        const section = document.querySelector(".contact-scroll-story");
-        const svg = section?.querySelector(".contact-wire-svg");
-        const path = section?.querySelector(".contact-wire-path");
-        const orbit = section?.querySelector(".contact-orbit");
-        if (!section || !svg || !path || !orbit) return;
 
-        let pathLength = 0;
-        let rafId = 0;
-
-        const buildWire = (targetX, targetY) => `
-          M 500 835
-          C 500 965 270 965 270 1115
-          C 270 1265 730 1265 730 1115
-          C 730 965 500 965 500 1120
-          C 500 1275 185 1275 185 1435
-          C 185 1595 815 1595 815 1435
-          C 815 1275 500 1275 500 1435
-          C 500 1595 255 1595 255 1755
-          C 255 1915 745 1915 745 1755
-          C 745 1595 500 1595 500 1755
-          C 500 1915 330 1915 330 2040
-          C 330 2155 650 2165 ${targetX} ${targetY}
-        `;
-
-        const updateDrawProgress = () => {
-          rafId = 0;
-          const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
-          const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-          const progress = Math.max(0, Math.min(1, (window.scrollY - sectionTop) / maxScroll));
-          path.style.strokeDashoffset = String(pathLength * (1 - progress));
-        };
-
-        const rebuildWire = () => {
-          const svgRect = svg.getBoundingClientRect();
-          const orbitRect = orbit.getBoundingClientRect();
-          const targetX = ((orbitRect.left + orbitRect.width / 2 - svgRect.left) / svgRect.width) * 1000;
-          const targetY = ((orbitRect.top - svgRect.top) / svgRect.height) * 3000;
-
-          path.setAttribute("d", buildWire(targetX, targetY));
-          pathLength = path.getTotalLength();
-          path.style.strokeDasharray = String(pathLength);
-          path.style.strokeDashoffset = String(pathLength);
-          updateDrawProgress();
-        };
-
-        const onScroll = () => {
-          if (!rafId) rafId = window.requestAnimationFrame(updateDrawProgress);
-        };
-
-        rebuildWire();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", rebuildWire);
-        window.addEventListener("pageshow", rebuildWire);
-      })();
     </script>
 
 
