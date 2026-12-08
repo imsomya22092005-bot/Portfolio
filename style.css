@@ -4934,3 +4934,42 @@ body.portfolio-intro-active { overflow: hidden; }
     letter-spacing: .28em;
     color: rgba(245,239,231,.76);
 }
+
+
+/* Keep the identity text precisely at the centre of the contact orbit */
+.contact-clean .contact-orbit-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    inset: auto;
+    width: 72%;
+    min-height: 120px;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+}
+.contact-clean .contact-orbit-center span {
+    display: block;
+    font-size: clamp(58px, 7vw, 84px);
+    line-height: .9;
+    color: #d8b384;
+}
+.contact-clean .contact-orbit-center small {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: .24em;
+    white-space: nowrap;
+    color: rgba(245,239,231,.82);
+}
+@media (max-width: 768px) {
+    .contact-clean .contact-orbit-center span { font-size: clamp(48px, 13vw, 64px); }
+    .contact-clean .contact-orbit-center small { font-size: 8px; letter-spacing: .18em; }
+}
