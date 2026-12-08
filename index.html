@@ -285,116 +285,92 @@
 
 <!-- ================= SKILLS ================= -->
 
-    <section class="skills" id="skills">
-
-        <div class="section-heading">
-
-            <p class="section-number">
-                04 — SKILLS
-            </p>
-
-            <h2>
-                What I work with.
-            </h2>
-
+    <section class="skills skills-universe" id="skills">
+  <div class="universe-intro">
+    <p class="universe-eyebrow"><span></span> 04 / THE SKILL UNIVERSE</p>
+    <h2>A few things<br><em>I'm learning to shape.</em></h2>
+    <p class="universe-hint">A small universe of things I love building.</p>
+  </div>
+  <div class="universe-scroll" aria-label="Scroll through Somya's skills">
+    <div class="universe-sticky">
+      <div class="universe-sky" aria-hidden="true">
+        <span class="universe-star star-a">✦</span><span class="universe-star star-b">✧</span><span class="universe-star star-c">·</span><span class="universe-star star-d">✧</span>
+        <span class="universe-orbit universe-orbit-a"></span><span class="universe-orbit universe-orbit-b"></span>
+      </div>
+      <div class="universe-camera">
+        <div class="universe-worlds" id="universe-worlds">
+          <article class="universe-world world-cpp" data-skill="0">
+            <div class="world-caption"><span>01 / LOGIC &amp; PROBLEM SOLVING</span><h3>C / C++</h3><p>Where the logic begins.</p></div>
+            <div class="island island-code"><div class="island-rock"></div><div class="island-top"></div><div class="code-monolith"><i></i><b>&lt;/&gt;</b></div><div class="code-pillar pillar-one"></div><div class="code-pillar pillar-two"></div><span class="world-satellite"></span></div>
+          </article>
+          <article class="universe-world world-web" data-skill="1">
+            <div class="world-caption"><span>02 / WEB DEVELOPMENT</span><h3>HTML / CSS</h3><p>Giving ideas a place to live.</p></div>
+            <div class="island island-web"><div class="island-rock"></div><div class="island-top"></div><div class="web-arch arch-back"></div><div class="web-arch arch-front"></div><div class="web-window"></div><div class="web-steps"></div><span class="world-satellite"></span></div>
+          </article>
+          <article class="universe-world world-git" data-skill="2">
+            <div class="world-caption"><span>03 / VERSION CONTROL</span><h3>Git &amp; GitHub</h3><p>Every version has a story.</p></div>
+            <div class="island island-git"><div class="island-rock"></div><div class="island-top"></div><div class="git-branch branch-main"></div><div class="git-branch branch-left"></div><div class="git-branch branch-right"></div><span class="git-node node-main"></span><span class="git-node node-left"></span><span class="git-node node-right"></span><span class="git-node node-top"></span><div class="git-bridge"></div></div>
+          </article>
+          <article class="universe-world world-js" data-skill="3">
+            <div class="world-caption"><span>04 / FRONTEND DEVELOPMENT</span><h3>JavaScript</h3><p>Making the quiet things move.</p></div>
+            <div class="island island-js"><div class="island-rock"></div><div class="island-top"></div><div class="js-liquid"></div><div class="js-drop drop-one"></div><div class="js-drop drop-two"></div><div class="js-ring"></div></div>
+          </article>
+          <article class="universe-world world-react" data-skill="4">
+            <div class="world-caption"><span>05 / FRONTEND FRAMEWORK</span><h3>React.js</h3><p>Small pieces, one living thing.</p></div>
+            <div class="island island-react"><div class="island-rock"></div><div class="island-top"></div><div class="react-core"></div><div class="react-orbit react-orbit-one"></div><div class="react-orbit react-orbit-two"></div><div class="react-orbit react-orbit-three"></div><span class="react-moon"></span></div>
+          </article>
         </div>
+      </div>
+      <div class="universe-progress"><span id="universe-progress-fill"></span></div>
+      <div class="universe-counter"><span id="universe-current">01</span><i>/</i>05</div>
+      <p class="universe-scroll-note">SCROLL TO TRAVEL <span>↓</span></p>
+    </div>
+  </div>
+</section>
 
+<script>
+(() => {
+  const section = document.querySelector(".skills-universe");
+  const scroller = section?.querySelector(".universe-scroll");
+  const worlds = document.getElementById("universe-worlds");
+  const current = document.getElementById("universe-current");
+  const fill = document.getElementById("universe-progress-fill");
+  if (!section || !scroller || !worlds || !current || !fill) return;
+  const items = [...worlds.querySelectorAll(".universe-world")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ticking = false;
+  const update = () => {
+    const rect = scroller.getBoundingClientRect();
+    const travel = Math.max(1, scroller.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -rect.top / travel));
+    const index = Math.min(items.length - 1, Math.round(progress * (items.length - 1)));
+    worlds.style.setProperty("--universe-travel", (progress * 4) + "");
+    worlds.style.setProperty("--universe-progress", progress + "");
+    current.textContent = String(index + 1).padStart(2, "0");
+    fill.style.transform = "scaleX(" + progress + ")";
+    items.forEach((item, i) => {
+      item.classList.toggle("is-current", i === index);
+      item.setAttribute("aria-hidden", i === index ? "false" : "true");
+    });
+    ticking = false;
+  };
+  const requestUpdate = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  };
+  if (!reduced) {
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+  } else {
+    worlds.classList.add("universe-reduced");
+  }
+  update();
+})();
+</script>
 
-        <div class="skills-deck-wrap">
-
-            <div class="skills-container" id="skills-deck" aria-label="Interactive skills cards">
-
-            <div class="skill">
-
-                <span>01</span>
-
-                <h3>
-                    C / C++
-                </h3>
-
-                <p>
-                    Programming & Problem Solving
-                </p>
-                <div class="skill-dream dream-code" aria-hidden="true"><span class="dream-halo"></span><span class="dream-glass"></span><span class="dream-orb"></span><span class="dream-shard"></span><span class="dream-pedestal"></span></div>
-
-            </div>
-
-
-            <div class="skill">
-
-                <span>02</span>
-
-                <h3>
-                    HTML / CSS
-                </h3>
-
-                <p>
-                    Web Development
-                </p>
-                <div class="skill-dream dream-web" aria-hidden="true"><span class="dream-arch"></span><span class="dream-sheet"></span><span class="dream-window"></span><span class="dream-step"></span></div>
-
-            </div>
-
-
-            <div class="skill">
-
-                <span>03</span>
-
-                <h3>
-                    Git & GitHub
-                </h3>
-
-                <p>
-                    Version Control
-                </p>
-                <div class="skill-dream dream-git" aria-hidden="true"><span class="dream-ribbon"></span><span class="dream-path"></span><span class="dream-stone stone-one"></span><span class="dream-stone stone-two"></span><span class="dream-stone stone-three"></span></div>
-
-            </div>
-
-            <div class="skill">
-
-                <span>04</span>
-
-                <h3>
-                    JavaScript
-                </h3>
-
-                <p>
-                    Frontend Development
-                </p>
-                <div class="skill-dream dream-js" aria-hidden="true"><span class="dream-liquid"></span><span class="dream-drop"></span><span class="dream-glow"></span><span class="dream-ring"></span></div>
-
-            </div>
-
-              <div class="skill">
-
-                <span>05</span>
-
-                <h3>
-                    React.js
-                </h3>
-
-                <p>
-                    Frontend Framework
-                </p>
-                <div class="skill-dream dream-react" aria-hidden="true"><span class="dream-petal petal-one"></span><span class="dream-petal petal-two"></span><span class="dream-petal petal-three"></span><span class="dream-pearl"></span><span class="dream-moon"></span></div>
-
-            </div>
-
-
-            </div>
-
-            <div class="skills-deck-controls" aria-label="Skills card controls">
-                <button type="button" id="skill-prev" aria-label="Previous skill">←</button>
-                <span><strong id="skill-current">01</strong> / 05</span>
-                <button type="button" id="skill-next" aria-label="Next skill">→</button>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= PROJECTS ================= -->
+<!-- ================= PROJECTS ================= -->
 <section class="projects" id="projects">
   <div class="section-heading">
     <p class="section-number">05 — PROJECTS</p>
