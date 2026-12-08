@@ -6624,15 +6624,19 @@ body.portfolio-intro-active { overflow: hidden; }
 .diary-leaf-four{z-index:2;--leaf-depth:4px}
 .diary-leaf-five{z-index:1;--leaf-depth:5px}
 .diary-open .diary-cover{transform:translateZ(12px) rotateY(-178deg)}
-.diary-cover{left:0;width:100%;z-index:12;transform-origin:left center;transform:translateZ(12px) rotateY(0deg);transition:transform 2.25s cubic-bezier(.22,.72,.2,1);border-radius:13px 18px 18px 13px;background:linear-gradient(115deg,#d9b2bf 0%,#c18b9e 42%,#a8758b 100%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 9px 0 15px rgba(255,255,255,.32),inset -12px 0 18px rgba(93,51,73,.18),7px 12px 18px rgba(89,50,70,.18);backface-visibility:hidden}
-.diary-cover:before{content:"";position:absolute;inset:15px;border:1px solid rgba(255,246,246,.52);border-radius:3px}
-.diary-cover-stamp{position:absolute;top:48px;left:50%;transform:translateX(-50%);width:42px;height:42px;border:1px solid rgba(255,247,245,.7);border-radius:50%;display:grid;place-items:center;color:#fff8f5;font:16px Georgia}
-.diary-cover-stamp span{position:absolute;font-size:8px;top:4px;right:4px}
-.diary-cover-title{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff9f5;font:500 clamp(35px,5vw,52px)/.84 "Cormorant Garamond",Georgia,serif;letter-spacing:-1px;text-shadow:0 3px 10px rgba(95,54,73,.15)}
+.diary-cover{left:0;width:100%;z-index:12;transform-origin:left center;transform:translateZ(12px) rotateY(0deg);transition:transform 2.25s cubic-bezier(.22,.72,.2,1);display:flex;align-items:center;gap:clamp(24px,5vw,58px);padding:clamp(28px,5vw,54px) clamp(34px,7vw,78px);border-radius:13px 18px 18px 13px;background:linear-gradient(115deg,#d9b2bf 0%,#c18b9e 42%,#a8758b 100%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 9px 0 15px rgba(255,255,255,.32),inset -12px 0 18px rgba(93,51,73,.18),7px 12px 18px rgba(89,50,70,.18);backface-visibility:hidden}
+.diary-cover:before{content:"";position:absolute;inset:15px;border:1px solid rgba(255,246,246,.52);border-radius:3px;pointer-events:none}
+.diary-cover-photo-frame{position:relative;flex:0 0 38%;height:82%;max-height:350px;min-height:250px;padding:9px 9px 25px;background:#fffaf5;transform:rotate(-3deg);box-shadow:0 9px 22px rgba(75,42,60,.24);z-index:1}
+.diary-cover-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:saturate(.92);border:1px solid rgba(116,77,91,.12)}
+.diary-photo-tape{position:absolute;top:-11px;left:50%;width:74px;height:23px;transform:translateX(-50%) rotate(2deg);background:rgba(250,229,211,.78);box-shadow:0 2px 5px rgba(90,53,67,.1)}
+.diary-cover-copy{position:relative;flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.diary-cover-stamp{position:absolute;top:0;right:4px;width:38px;height:38px;border:1px solid rgba(255,247,245,.7);border-radius:50%;display:grid;place-items:center;color:#fff8f5;font:15px Georgia}
+.diary-cover-stamp span{position:absolute;font-size:8px;top:3px;right:3px}
+.diary-cover-title{margin-top:26px;color:#fff9f5;font:500 clamp(35px,5vw,52px)/.84 "Cormorant Garamond",Georgia,serif;letter-spacing:-1px;text-shadow:0 3px 10px rgba(95,54,73,.15)}
 .diary-cover-title em{font-style:italic;color:#f7e7eb}
-.diary-cover-rule{position:absolute;left:32%;right:32%;top:62%;height:1px;background:rgba(255,246,245,.65)}
-.diary-cover>p{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff5f1;font:8px "Courier New",monospace;letter-spacing:1.2px}
-.diary-cover-year{position:absolute;left:0;right:0;bottom:35px;text-align:center;color:#f8e9ed;font:8px "Courier New",monospace;letter-spacing:2px}
+.diary-cover-rule{width:68%;height:1px;margin:22px 0 13px;background:rgba(255,246,245,.65)}
+.diary-cover-copy>p{margin:0;color:#fff5f1;font:8px "Courier New",monospace;letter-spacing:1.2px;line-height:1.6}
+.diary-cover-year{margin-top:auto;padding-top:18px;color:#f8e9ed;font:8px "Courier New",monospace;letter-spacing:2px}
 .diary-spine{position:absolute;left:50%;top:0;bottom:0;width:13px;z-index:13;transform:translateX(-50%) translateZ(18px);border-radius:5px;background:linear-gradient(90deg,#9c687f,#e4c4cf 48%,#a16e84);box-shadow:0 0 0 1px rgba(255,255,255,.35),3px 0 7px rgba(92,52,73,.18)}
 .diary-open .diary-leaf{transition:transform 2.35s cubic-bezier(.22,.72,.2,1),box-shadow 2.35s ease}
 .diary-open .diary-leaf.is-turned{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(-180deg)}
@@ -6659,11 +6663,14 @@ body.portfolio-intro-active { overflow: hidden; }
  .diary-leaf-content p{left:16px;right:13px;top:73%;font-size:12px;line-height:1.35}
  .diary-skill-art{top:38%;transform:translate(-50%,-50%) scale(.75)}
  .diary-page-number{right:13px;bottom:14px}
- .diary-cover-stamp{top:32px;width:31px;height:31px;font-size:12px}
- .diary-cover-title{font-size:clamp(27px,7vw,39px)}
- .diary-cover>p{font-size:6px;letter-spacing:.6px}
- .diary-cover-year{bottom:24px;font-size:6px;letter-spacing:1px}
- .diary-cover:before{inset:10px}
+ .diary-cover{gap:14px;padding:25px 20px}
+ .diary-cover-photo-frame{flex-basis:39%;min-height:205px;height:78%;padding:6px 6px 19px}
+ .diary-photo-tape{width:52px;height:17px;top:-8px}
+ .diary-cover-stamp{width:27px;height:27px;font-size:10px;right:0}
+ .diary-cover-title{font-size:clamp(25px,7vw,36px);margin-top:25px}
+ .diary-cover-rule{margin:15px 0 10px}
+ .diary-cover-copy>p{font-size:5px;letter-spacing:.5px}
+ .diary-cover-year{font-size:5px;letter-spacing:.7px;padding-top:12px}
  .diary-spine{width:8px}
 }
 @media(max-width:390px){
