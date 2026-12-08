@@ -5734,3 +5734,42 @@ body.portfolio-intro-active { overflow: hidden; }
     .about-society-card p { margin-top: 0; }
     .about-note-building::after { right: 27px; }
 }
+
+
+/* ABOUT INTRO CARD — prevent copy and sign-off from overlapping */
+.about-intro-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 520px;
+}
+.about-intro-card .about-handwritten {
+    margin-top: clamp(58px, 7vw, 88px);
+    margin-bottom: 20px;
+}
+.about-intro-card .about-intro-copy {
+    position: relative;
+    max-width: 390px;
+    margin-bottom: 30px;
+    line-height: 1.85;
+}
+.about-intro-card .about-signoff {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 15px;
+    flex-shrink: 0;
+}
+@media (max-width: 600px) {
+    .about-intro-card {
+        min-height: 390px;
+    }
+    .about-intro-card .about-handwritten {
+        margin-top: 58px;
+        font-size: clamp(48px, 13vw, 58px);
+    }
+    .about-intro-card .about-intro-copy {
+        margin-bottom: 24px;
+    }
+}
