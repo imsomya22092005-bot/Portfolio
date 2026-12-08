@@ -4886,8 +4886,9 @@ body.portfolio-intro-active { overflow: hidden; }
     position: absolute;
     z-index: 3;
     left: 50%;
-    bottom: 9vh;
-    transform: translateX(-50%);
+    top: 91%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
 }
 .contact-scroll-story .contact-orbit {
     --orbit-radius: min(22vw, 245px);
@@ -4896,7 +4897,6 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact.contact-scroll-story { min-height: 250vh; height: 250vh; }
     .contact-scroll-story .contact-clean-heading { top: 9vh; }
     .contact-scroll-story .contact-clean-heading h2 { font-size: clamp(42px, 11vw, 78px); }
-    .contact-scroll-story .contact-clean-orbit { bottom: 9vh; }
     .contact-scroll-story .contact-orbit {
         --orbit-radius: min(25vw, 145px);
         width: min(84vw, 380px);
