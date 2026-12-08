@@ -5899,3 +5899,36 @@ body.portfolio-intro-active { overflow: hidden; }
  .education-chapters.education-is-revealing .education-chapter,.education-chapter-current .education-orbit-ring-one,.education-chapter-current .education-orbit-ring-two,.education-chapters.education-is-revealing .education-orbit-core{animation:none!important}
  .education-spine-progress{transition:none}
 }
+
+
+/* ABOUT REVEAL — explicitly bind each card to its own motion */
+.about-archive.about-cards-playing .about-archive-grid > .about-intro-card {
+    animation-name: about-card-arrive;
+    animation-timing-function: cubic-bezier(.16,.82,.22,1);
+    animation-duration: 1.15s;
+    animation-fill-mode: both;
+}
+.about-archive.about-cards-playing .about-archive-grid > .about-note-learning {
+    animation-name: about-card-slide;
+    animation-timing-function: cubic-bezier(.16,.82,.22,1);
+    animation-duration: 1.15s;
+    animation-fill-mode: both;
+}
+.about-archive.about-cards-playing .about-archive-grid > .about-note-building {
+    animation-name: about-card-rise;
+    animation-timing-function: cubic-bezier(.16,.82,.22,1);
+    animation-duration: 1.15s;
+    animation-fill-mode: both;
+}
+.about-archive.about-cards-playing .about-archive-grid > .about-society-card {
+    animation-name: about-card-glide;
+    animation-timing-function: cubic-bezier(.16,.82,.22,1);
+    animation-duration: 1.15s;
+    animation-fill-mode: both;
+}
+.about-archive.about-cards-playing .about-archive-grid > .about-bottom-note {
+    animation-name: about-card-soft-arrive;
+    animation-timing-function: cubic-bezier(.16,.82,.22,1);
+    animation-duration: 1.15s;
+    animation-fill-mode: both;
+}
