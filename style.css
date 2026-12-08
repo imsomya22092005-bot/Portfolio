@@ -5773,3 +5773,68 @@ body.portfolio-intro-active { overflow: hidden; }
         margin-bottom: 24px;
     }
 }
+
+
+/* ABOUT — automatic sequential 3D card arrival */
+.about-archive-grid > .about-intro-card,
+.about-archive-grid > .about-note-learning,
+.about-archive-grid > .about-note-building,
+.about-archive-grid > .about-society-card,
+.about-archive-grid > .about-bottom-note {
+    opacity: 1;
+    transform: none;
+    transform-origin: center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+.about-archive.about-cards-playing .about-archive-grid > .about-intro-card,
+.about-archive.about-cards-playing .about-archive-grid > .about-note-learning,
+.about-archive.about-cards-playing .about-archive-grid > .about-note-building,
+.about-archive.about-cards-playing .about-archive-grid > .about-society-card,
+.about-archive.about-cards-playing .about-archive-grid > .about-bottom-note {
+    animation: about-card-arrive .95s cubic-bezier(.16,.82,.22,1) both;
+}
+.about-archive.about-cards-playing .about-note-learning {
+    animation-name: about-card-slide;
+}
+.about-archive.about-cards-playing .about-note-building {
+    animation-name: about-card-rise;
+}
+.about-archive.about-cards-playing .about-society-card {
+    animation-name: about-card-glide;
+}
+.about-archive.about-cards-playing .about-bottom-note {
+    animation-name: about-card-soft-arrive;
+}
+@keyframes about-card-arrive {
+    0% { opacity: 0; transform: perspective(900px) translate3d(0, 72px, 170px) scale(.78) rotateX(13deg); filter: blur(5px); }
+    62% { opacity: 1; transform: perspective(900px) translate3d(0, -9px, 22px) scale(1.025) rotateX(-2deg); filter: blur(0); }
+    100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) scale(1) rotateX(0); filter: none; }
+}
+@keyframes about-card-slide {
+    0% { opacity: 0; transform: perspective(900px) translate3d(75px, 18px, 130px) scale(.82) rotateY(-10deg); filter: blur(4px); }
+    68% { opacity: 1; transform: perspective(900px) translate3d(-7px, -3px, 18px) scale(1.02) rotateY(1deg); filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes about-card-rise {
+    0% { opacity: 0; transform: perspective(900px) translate3d(-42px, 85px, 110px) scale(.84) rotateX(10deg); filter: blur(4px); }
+    65% { opacity: 1; transform: perspective(900px) translate3d(4px, -7px, 15px) scale(1.02); filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes about-card-glide {
+    0% { opacity: 0; transform: perspective(1000px) translate3d(85px, 25px, 150px) scale(.8) rotateY(-8deg); filter: blur(5px); }
+    65% { opacity: 1; transform: perspective(1000px) translate3d(-8px, -4px, 18px) scale(1.02); filter: blur(0); }
+    100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes about-card-soft-arrive {
+    0% { opacity: 0; transform: translate3d(0, 36px, 0) scale(.94); }
+    100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-archive.about-cards-playing .about-archive-grid > * {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
