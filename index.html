@@ -763,9 +763,7 @@
 <section class="contact contact-scroll-story" id="contact">
     <div class="contact-wire-canvas" aria-hidden="true">
         <svg class="contact-wire-svg" viewBox="0 0 1000 3000" preserveAspectRatio="none">
-            <path class="contact-rope-shadow contact-rope-layer" d="" />
-            <path class="contact-wire-path contact-rope-layer" d="" />
-            <path class="contact-rope-braid contact-rope-layer" d="" />
+            <path class="contact-wire-path" d="" />
         </svg>
     </div>
 
@@ -991,82 +989,57 @@
       (() => {
         const section = document.querySelector(".contact-scroll-story");
         const svg = section?.querySelector(".contact-wire-svg");
-        const shadow = section?.querySelector(".contact-rope-shadow");
-        const wire = section?.querySelector(".contact-wire-path");
-        const braid = section?.querySelector(".contact-rope-braid");
+        const path = section?.querySelector(".contact-wire-path");
         const orbit = section?.querySelector(".contact-orbit");
-        if (!section || !svg || !shadow || !wire || !orbit) return;
+        if (!section || !svg || !path || !orbit) return;
 
-        const paths = [shadow, wire];
-        let lengths = [];
+        let length = 0;
         let frame = 0;
 
-        const buildSmoothCoil = (endX, endY) => `
-          M 500 170
-          C 500 320 245 335 245 520
-          C 245 705 755 705 755 520
-          C 755 335 500 340 500 525
-          C 500 710 190 715 190 900
-          C 190 1085 810 1085 810 900
-          C 810 715 500 720 500 905
-          C 500 1090 255 1095 255 1280
-          C 255 1465 745 1465 745 1280
-          C 745 1095 500 1100 500 1285
-          C 500 1470 285 1475 285 1660
-          C 285 1845 715 1845 715 1660
-          C 715 1515 520 1530 500 1690
-          C 485 1815 500 1900 ${endX} ${endY - 85}
-          Q ${endX} ${endY - 30} ${endX} ${endY}
-        `;
-
-        const updateProgress = () => {
-          frame = 0;
-          const rect = section.getBoundingClientRect();
-          const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-          const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-          paths.forEach((path, i) => {
-            path.style.setProperty("--rope-offset", String(lengths[i] * (1 - progress)));
-          });
-        };
-
-        const connectAndMeasure = () => {
-          if (braid) {
-            braid.setAttribute("d", "");
-            braid.style.display = "none";
-          }
-
+        const connectWireToOrbit = () => {
           const svgRect = svg.getBoundingClientRect();
           const orbitRect = orbit.getBoundingClientRect();
-          const endX = ((orbitRect.left + orbitRect.width / 2 - svgRect.left) / svgRect.width) * 1000;
-          const endY = ((orbitRect.top - svgRect.top) / svgRect.height) * 3000;
-          const d = buildSmoothCoil(endX, endY);
+          const targetX = ((orbitRect.left + orbitRect.width / 2 - svgRect.left) / svgRect.width) * 1000;
+          const targetY = ((orbitRect.top - svgRect.top) / svgRect.height) * 3000;
 
-          paths.forEach(path => {
-            path.setAttribute("d", d);
-            const length = path.getTotalLength();
-            lengths.push(length);
-            path.style.setProperty("--rope-length", String(length));
-            path.style.setProperty("--rope-offset", String(length));
-          });
-          paths.forEach((path, i) => { lengths[i] = path.getTotalLength(); });
-          section.classList.add("contact-rope-ready");
-          updateProgress();
+          // Begin below the heading. The single path is revealed only as the page scrolls.
+          const d = `M500 850
+            C500 990 280 1000 280 1160
+            C280 1320 720 1320 720 1150
+            C720 990 420 1000 420 1180
+            C420 1360 820 1360 820 1530
+            C820 1700 570 1700 570 1530
+            C570 1360 760 1370 760 1550
+            C760 1730 220 1730 220 1910
+            C220 2090 690 2090 690 1910
+            C690 1740 390 1750 390 1930
+            C390 2110 790 2110 790 2280
+            C790 2440 560 2400 540 2240
+            C520 2110 640 2160 ${targetX} ${targetY}`;
+
+          path.setAttribute("d", d);
+          length = path.getTotalLength();
+          path.style.strokeDasharray = String(length);
+          path.style.strokeDashoffset = String(length);
+          updateWire();
+        };
+
+        const updateWire = () => {
+          frame = 0;
+          const rect = section.getBoundingClientRect();
+          const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
+          const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
+          path.style.strokeDashoffset = String(length * (1 - progress));
         };
 
         const requestUpdate = () => {
-          if (!frame) frame = window.requestAnimationFrame(updateProgress);
+          if (!frame) frame = window.requestAnimationFrame(updateWire);
         };
 
-        connectAndMeasure();
+        connectWireToOrbit();
         window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", () => {
-          lengths = [];
-          connectAndMeasure();
-        });
-        window.addEventListener("load", () => {
-          lengths = [];
-          connectAndMeasure();
-        }, { once: true });
+        window.addEventListener("resize", connectWireToOrbit);
+        window.addEventListener("load", connectWireToOrbit, { once: true });
       })();
     </script>
 
