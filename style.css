@@ -4835,3 +4835,74 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-clean .contact-orbit-github { transform: rotate(120deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-120deg); }
     .contact-clean .contact-orbit-linkedin { transform: rotate(240deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-240deg); }
 }
+
+
+/* ================= CONTACT — SKIPER19-STYLE SCROLL STORY ================= */
+.contact.contact-scroll-story {
+    position: relative;
+    display: block;
+    min-height: 280vh;
+    height: 280vh;
+    padding: 0;
+    overflow: clip;
+    isolation: isolate;
+    background: #17120f;
+}
+.contact-scroll-story .contact-clean-heading {
+    position: absolute;
+    top: 10vh;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 0 22px;
+}
+.contact-scroll-story .contact-clean-heading h2 {
+    color: #f5efe7;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(58px, 10vw, 150px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.065em;
+}
+.contact-scroll-wire {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+.contact-scroll-wire-path {
+    fill: none;
+    stroke: #d8b384;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 7px rgba(216,179,132,.3));
+}
+.contact-scroll-story .contact-clean-orbit {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 9vh;
+    transform: translateX(-50%);
+}
+.contact-scroll-story .contact-orbit {
+    --orbit-radius: min(22vw, 245px);
+}
+@media (max-width: 768px) {
+    .contact.contact-scroll-story { min-height: 250vh; height: 250vh; }
+    .contact-scroll-story .contact-clean-heading { top: 9vh; }
+    .contact-scroll-story .contact-clean-heading h2 { font-size: clamp(42px, 11vw, 78px); }
+    .contact-scroll-story .contact-clean-orbit { bottom: 9vh; }
+    .contact-scroll-story .contact-orbit {
+        --orbit-radius: min(25vw, 145px);
+        width: min(84vw, 380px);
+    }
+    .contact-scroll-wire-path { stroke-width: 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact-scroll-wire-path { stroke-dashoffset: 0 !important; }
+}
