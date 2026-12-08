@@ -227,76 +227,65 @@
 
 <!-- ================= GOAL ================= -->
 
-    <section class="goal" id="goal">
+<section class="future-chapter" id="goal">
+  <div class="future-inner">
+    <div class="future-heading">
+      <p class="future-eyebrow"><span></span> 03 / WHAT'S NEXT</p>
+      <h2>The future<br>is <em>still loading.</em></h2>
+    </div>
 
-        <div class="section-heading">
+    <div class="future-stage">
+      <div class="future-copy">
+        <p class="future-intro">I don't have every step mapped out yet. And honestly, that's the exciting part.</p>
+        <p class="future-description">I want to keep learning, take on real challenges, and turn the things I imagine into things people can actually use.</p>
+        <div class="future-signoff"><span class="future-live-dot"></span> IN THE MAKING <span class="future-signoff-line"></span> 2026 — BEYOND</div>
+      </div>
 
-            <div class="section-number">
-                03 — GOAL
-            </div>
+      <div class="future-object" aria-label="A growing 3D form representing ideas taking shape">
+        <div class="future-orbit future-orbit-one"></div>
+        <div class="future-orbit future-orbit-two"></div>
+        <div class="future-orbit future-orbit-three"></div>
+        <div class="future-sphere"><span>✳</span></div>
+        <span class="future-coordinate coordinate-one">IDEA / 001</span>
+        <span class="future-coordinate coordinate-two">∞ / POSSIBILITIES</span>
+        <span class="future-spark spark-one"></span>
+        <span class="future-spark spark-two"></span>
+      </div>
+    </div>
 
-            <h2>
-                Where I'm heading.
-            </h2>
+    <div class="future-path" aria-label="The things I want to keep doing">
+      <div class="future-path-line"></div>
+      <article class="future-step">
+        <span class="future-step-number">01</span>
+        <span class="future-step-icon">↗</span>
+        <h3>Learn</h3>
+        <p>Stay curious. Keep asking why.</p>
+      </article>
+      <article class="future-step">
+        <span class="future-step-number">02</span>
+        <span class="future-step-icon">⌘</span>
+        <h3>Build</h3>
+        <p>Make ideas work in the real world.</p>
+      </article>
+      <article class="future-step">
+        <span class="future-step-number">03</span>
+        <span class="future-step-icon">◎</span>
+        <h3>Explore</h3>
+        <p>Try things I haven't tried before.</p>
+      </article>
+      <article class="future-step">
+        <span class="future-step-number">04</span>
+        <span class="future-step-icon">✳</span>
+        <h3>Create</h3>
+        <p>Leave something useful behind.</p>
+      </article>
+    </div>
 
-        </div>
+    <p class="future-ending">THE BEST IS <em>YET TO BE BUILT.</em></p>
+  </div>
+</section>
 
-
-        <div class="goal-content">
-
-            <div class="goal-text">
-
-                <p>
-                    My goal is to become a skilled software developer.
-                </p>
-
-                <p>
-                    I want to work on real-world projects, learn from new
-                    challenges, and build solutions that are useful and meaningful.
-                </p>
-
-            </div>
-
-
-            <div class="goal-box">
-
-                <span>01</span>
-
-                <h3>
-                    Learn. Build. Grow.
-                </h3>
-
-                <p>
-                    Keep learning new technologies, build meaningful projects,
-                    and become a confident developer.
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- GOAL ANIMATION -->
-
-        <div class="goal-animation">
-
-            <div class="goal-ring ring-1"></div>
-            <div class="goal-ring ring-2"></div>
-            <div class="goal-ring ring-3"></div>
-
-            <span class="goal-dot dot-1"></span>
-            <span class="goal-dot dot-2"></span>
-            <span class="goal-dot dot-3"></span>
-            <span class="goal-dot dot-4"></span>
-
-            <div class="goal-target">
-                <span>✦</span>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ================= SKILLS ================= -->
+<!-- ================= SKILLS ================= -->
 
     <section class="skills" id="skills">
 
@@ -848,6 +837,33 @@
 })();
 </script>
 
+<!-- ================= GOAL REVEAL SCRIPT ================= -->
+<script>
+(() => {
+  const section = document.querySelector(".future-chapter");
+  if (!section || !("IntersectionObserver" in window)) return;
+  const steps = [...section.querySelectorAll(".future-step")];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    section.classList.add("future-is-visible");
+    return;
+  }
+  let visible = false;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !visible) {
+        visible = true;
+        steps.forEach((step, index) => step.style.animationDelay = (index * 240) + "ms");
+        section.classList.add("future-is-visible");
+      } else if (!entry.isIntersecting && visible) {
+        visible = false;
+        section.classList.remove("future-is-visible");
+        steps.forEach(step => step.style.animationDelay = "");
+      }
+    });
+  }, { threshold: 0.18 });
+  observer.observe(section);
+})();
+</script>
 </body>
 
 </html>
