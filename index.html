@@ -769,14 +769,22 @@
     <!-- PROJECT SHOWCASE INTERACTION -->
     <script>
       (() => {
+        const section = document.getElementById("projects");
         const slides = [...document.querySelectorAll(".project-slide")];
         const dots = [...document.querySelectorAll("#project-dots button")];
         const current = document.getElementById("project-current");
         const fill = document.getElementById("project-progress-fill");
         const previous = document.getElementById("project-prev");
         const next = document.getElementById("project-next");
-        if (!slides.length || !previous || !next) return;
+        const showcase = document.querySelector(".project-showcase");
+        if (!section || !slides.length || !previous || !next || !showcase) return;
+
         let active = 0;
+        let timer = null;
+        let inView = false;
+        let paused = false;
+        const interval = 5500;
+
         const showProject = (index) => {
           active = (index + slides.length) % slides.length;
           slides.forEach((slide, i) => {
@@ -787,17 +795,49 @@
             dot.classList.toggle("is-active", i === active);
             dot.setAttribute("aria-pressed", i === active ? "true" : "false");
           });
-          current.textContent = String(active + 1).padStart(2, "0");
-          fill.style.width = ((active + 1) / slides.length * 100) + "%";
+          if (current) current.textContent = String(active + 1).padStart(2, "0");
+          if (fill) fill.style.width = ((active + 1) / slides.length * 100) + "%";
         };
-        previous.addEventListener("click", () => showProject(active - 1));
-        next.addEventListener("click", () => showProject(active + 1));
-        dots.forEach((dot) => dot.addEventListener("click", () => showProject(Number(dot.dataset.go))));
-        document.addEventListener("keydown", (event) => {
-          if (!document.querySelector("#projects:hover")) return;
-          if (event.key === "ArrowLeft") showProject(active - 1);
-          if (event.key === "ArrowRight") showProject(active + 1);
+
+        const stopAuto = () => {
+          if (timer) window.clearInterval(timer);
+          timer = null;
+        };
+        const startAuto = () => {
+          stopAuto();
+          if (!inView || paused || document.hidden ||
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          timer = window.setInterval(() => showProject(active + 1), interval);
+        };
+        const manualChange = (index) => {
+          showProject(index);
+          startAuto();
+        };
+
+        previous.addEventListener("click", () => manualChange(active - 1));
+        next.addEventListener("click", () => manualChange(active + 1));
+        dots.forEach(dot => dot.addEventListener("click", () => manualChange(Number(dot.dataset.go))));
+        document.addEventListener("keydown", event => {
+          if (!section.matches(":hover") && !showcase.contains(document.activeElement)) return;
+          if (event.key === "ArrowLeft") manualChange(active - 1);
+          if (event.key === "ArrowRight") manualChange(active + 1);
         });
+
+        showcase.addEventListener("mouseenter", () => { paused = true; stopAuto(); });
+        showcase.addEventListener("mouseleave", () => { paused = false; startAuto(); });
+        showcase.addEventListener("focusin", () => { paused = true; stopAuto(); });
+        showcase.addEventListener("focusout", event => {
+          if (!showcase.contains(event.relatedTarget)) { paused = false; startAuto(); }
+        });
+        document.addEventListener("visibilitychange", startAuto);
+
+        const observer = new IntersectionObserver(entries => {
+          inView = entries.some(entry => entry.isIntersecting);
+          if (inView) startAuto();
+          else stopAuto();
+        }, { threshold: 0.2 });
+        observer.observe(section);
+
         showProject(0);
       })();
     </script>
