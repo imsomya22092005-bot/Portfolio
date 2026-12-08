@@ -10,7 +10,7 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #24151d;
+    background-color: #fff7f6;
     color: #f2dad8;
     line-height: 1.6;
     overflow-x: hidden;
@@ -26,8 +26,8 @@ body {
     justify-content: space-between;
     align-items: center;
 
-    background-color: #24151d;
-    border-bottom: 1px solid #49313d;
+    background-color: #fff7f6;
+    border-bottom: 1px solid #dcb0bd;
 
     position: sticky;
     top: 0;
@@ -95,7 +95,7 @@ body {
 
 section {
     padding: 100px 8%;
-    border-bottom: 1px solid #49313d;
+    border-bottom: 1px solid #dcb0bd;
 }
 
 .section-heading {
@@ -641,10 +641,10 @@ section {
 
     width: 100%;
 
-    background: #24151d;
+    background: #fff7f6;
 
-    border-top: 1px solid #49313d;
-    border-bottom: 1px solid #49313d;
+    border-top: 1px solid #dcb0bd;
+    border-bottom: 1px solid #dcb0bd;
 }
 
 
@@ -660,9 +660,9 @@ section {
 
     padding-left: 15px;
 
-    background-color: #35232d;
+    background-color: #f8e9eb;
 
-    border-bottom: 1px solid #553744;
+    border-bottom: 1px solid #d6a6b5;
 }
 
 .terminal-top span {
@@ -859,7 +859,7 @@ img[src="profile.png"]:hover {
 
     border-radius: 50%;
 
-    background: #24151d;
+    background: #fff7f6;
 
     border: 1px solid rgba(210, 136, 163, 0.7);
 
@@ -1135,7 +1135,7 @@ img[src="profile.png"]:hover {
   /* ABOUT*/
 
 .about {
-    background-color: #24151d;
+    background-color: #fff7f6;
     }
 
 .about-content {
@@ -1182,9 +1182,9 @@ img[src="profile.png"]:hover {
 
     padding: 28px 30px;
 
-    background: #35232d;
+    background: #f8e9eb;
 
-    border: 1px solid #553744;
+    border: 1px solid #d6a6b5;
 
     border-radius: 8px;
 
@@ -1232,7 +1232,7 @@ img[src="profile.png"]:hover {
  /*  EDUCATION */
 
 .education {
-    background-color: #24151d;
+    background-color: #fff7f6;
 }
 
 .education-card {
@@ -1244,9 +1244,9 @@ img[src="profile.png"]:hover {
 
     margin-bottom: 20px;
 
-    background-color: #35232d;
+    background-color: #f8e9eb;
 
-    border: 1px solid #553744;
+    border: 1px solid #d6a6b5;
 
     max-width: 850px;
 
@@ -1307,7 +1307,7 @@ img[src="profile.png"]:hover {
    /*GOAL */
 
 .goal {
-    background-color: #24151d;
+    background-color: #fff7f6;
 
     position: relative;
 
@@ -1346,9 +1346,9 @@ img[src="profile.png"]:hover {
 
     padding: 30px;
 
-    background-color: #35232d;
+    background-color: #f8e9eb;
 
-    border: 1px solid #553744;
+    border: 1px solid #d6a6b5;
 
     border-radius: 8px;
 
@@ -1618,7 +1618,7 @@ img[src="profile.png"]:hover {
   /* SKILLS */
 
 .skills {
-    background-color: #24151d;
+    background-color: #fff7f6;
 }
 
 
@@ -1634,9 +1634,9 @@ img[src="profile.png"]:hover {
 .skill {
     padding: 28px;
 
-    background-color: #35232d;
+    background-color: #f8e9eb;
 
-    border: 1px solid #553744;
+    border: 1px solid #d6a6b5;
 
     transition: 0.3s;
 
@@ -1718,7 +1718,7 @@ img[src="profile.png"]:hover {
    ========================================================= */
 
 .projects {
-    background-color: #24151d;
+    background-color: #fff7f6;
 }
 
 .projects-container {
@@ -1733,9 +1733,9 @@ img[src="profile.png"]:hover {
 .project-card {
     padding: 35px;
 
-    background-color: #35232d;
+    background-color: #f8e9eb;
 
-    border: 1px solid #553744;
+    border: 1px solid #d6a6b5;
 
     transition: 0.3s;
 }
@@ -1778,7 +1778,7 @@ img[src="profile.png"]:hover {
 
     padding: 4px 9px;
 
-    border: 1px solid #513841;
+    border: 1px solid #dcb0bd;
 
     color: #b18f9a;
 
@@ -1811,7 +1811,7 @@ img[src="profile.png"]:hover {
 .project-tech span {
     padding: 5px 10px;
 
-    border: 1px solid #513841;
+    border: 1px solid #dcb0bd;
 
     color: #d0b7bc;
 
@@ -1848,7 +1848,7 @@ img[src="profile.png"]:hover {
    ========================================================= */
 
 .contact {
-    background-color: #24151d;
+    background-color: #fff7f6;
 }
 
 
@@ -1911,9 +1911,9 @@ flex-direction: column;
 .footer {
     padding: 60px 8% 25px;
 
-    background-color: #24151d;
+    background-color: #fff7f6;
 
-    border-top: 1px solid #49313d;
+    border-top: 1px solid #dcb0bd;
 }
 
 
@@ -2031,7 +2031,7 @@ flex-direction: column;
 .footer-bottom {
     padding-top: 20px;
 
-    border-top: 1px solid #49313d;
+    border-top: 1px solid #dcb0bd;
 
     display: flex;
 
@@ -2140,9 +2140,9 @@ flex-direction: column;
 
         padding: 15px 0;
 
-        background-color: #24151d;
+        background-color: #fff7f6;
 
-        border-bottom: 1px solid #49313d;
+        border-bottom: 1px solid #dcb0bd;
     }
 
     .nav-links.active {
@@ -3352,7 +3352,7 @@ flex-direction: column;
 
     padding: 48px 20px 18px;
 
-    background: #24151d;
+    background: #fff7f6;
     border: 1px solid rgba(180, 90, 123, 0.35);
     border-radius: 12px;
 
@@ -3482,7 +3482,7 @@ flex-direction: column;
 .contact-terminal {
     width: 360px;
 
-    background: #24151d;
+    background: #fff7f6;
 
     border: 1px solid rgba(180, 90, 123, 0.4);
     border-radius: 10px;
@@ -3960,8 +3960,8 @@ flex-direction: column;
 .project-slide {
   position: absolute; inset: 0; display: grid; grid-template-columns: 1.02fr 0.98fr;
   gap: clamp(26px, 5vw, 64px); align-items: center; padding: clamp(22px, 4vw, 42px);
-  background: linear-gradient(125deg, #23161b 0%, #24151d 72%);
-  border: 1px solid #472d37; border-radius: 5px;
+  background: linear-gradient(125deg, #fff7f6 0%, #fff7f6 72%);
+  border: 1px solid #dcb0bd; border-radius: 5px;
   box-shadow: 0 22px 60px rgba(0, 0, 0,.24);
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(24px) scale(.965) rotateX(2deg);
@@ -4133,7 +4133,7 @@ flex-direction: column;
     padding: 34px 38px;
     border: 1px solid rgba(208, 140, 165, 0.34);
     border-radius: 5px;
-    background: linear-gradient(130deg, #281b20 0%, #35232d 58%, #181013 100%);
+    background: linear-gradient(130deg, #281b20 0%, #f8e9eb 58%, #181013 100%);
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255,0.035);
     transform-origin: 50% 90%;
     transition: transform 650ms cubic-bezier(.2,.75,.2,1), opacity 500ms ease, filter 500ms ease, box-shadow 500ms ease;
@@ -4600,7 +4600,7 @@ body.portfolio-intro-active { overflow: hidden; }
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #24151d;
+    background: #fff7f6;
     opacity: 1;
     visibility: visible;
     transition: opacity 650ms ease, visibility 650ms ease;
@@ -4699,7 +4699,7 @@ body.portfolio-intro-active { overflow: hidden; }
     min-height: 100vh;
     padding: 110px 24px;
     overflow: hidden;
-    background: #24151d;
+    background: #fff7f6;
 }
 .contact-clean-heading {
     position: relative;
@@ -4846,7 +4846,7 @@ body.portfolio-intro-active { overflow: hidden; }
     padding: 0;
     overflow: clip;
     isolation: isolate;
-    background: #24151d;
+    background: #fff7f6;
 }
 .contact-scroll-story .contact-clean-heading {
     position: absolute;
