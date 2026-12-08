@@ -6473,3 +6473,10 @@ body.portfolio-intro-active { overflow: hidden; }
  .roadtrip-progress{left:7%;right:7%;bottom:3%}
 }
 @media(prefers-reduced-motion:reduce){.car-wheel{animation:none!important}}
+
+
+/* Nudge the journey caption lower so it clears the car's starting position */
+.skills-roadtrip .roadtrip-caption{bottom:14%}
+@media(max-width:760px){
+  .skills-roadtrip .roadtrip-caption{bottom:10%}
+}
