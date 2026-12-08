@@ -5074,3 +5074,25 @@ body.portfolio-intro-active { overflow: hidden; }
 .contact-scroll-story .contact-rope-braid {
     display: none !important;
 }
+
+
+/* CONTACT — single stroke, drawn from below the heading as the user scrolls */
+.contact-scroll-story .contact-rope-shadow,
+.contact-scroll-story .contact-rope-braid {
+    display: none !important;
+}
+.contact-scroll-story .contact-wire-path {
+    display: block !important;
+    fill: none !important;
+    stroke: #d8b384 !important;
+    stroke-width: 4px !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 6px rgba(216,179,132,.35));
+}
+@media (max-width: 768px) {
+    .contact-scroll-story .contact-wire-path { stroke-width: 3px !important; }
+}
