@@ -6624,6 +6624,14 @@ body.portfolio-intro-active { overflow: hidden; }
 .diary-leaf-four{z-index:2;--leaf-depth:4px}
 .diary-leaf-five{z-index:1;--leaf-depth:5px}
 .diary-open .diary-cover{transform:translateZ(12px) rotateY(-178deg)}
+/* The portrait belongs to the front cover only; hide it as the cover swings open. */
+.diary-open .diary-cover-photo-frame{
+  opacity:0;
+  transition:opacity .22s ease .48s;
+  backface-visibility:hidden;
+}
+.diary-cover-photo-frame{backface-visibility:hidden}
+
 .diary-cover{left:0;width:100%;z-index:12;transform-origin:left center;transform:translateZ(12px) rotateY(0deg);transition:transform 2.25s cubic-bezier(.22,.72,.2,1);display:flex;align-items:center;gap:clamp(24px,5vw,58px);padding:clamp(28px,5vw,54px) clamp(34px,7vw,78px);border-radius:13px 18px 18px 13px;background:linear-gradient(115deg,#d9b2bf 0%,#c18b9e 42%,#a8758b 100%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 9px 0 15px rgba(255,255,255,.32),inset -12px 0 18px rgba(93,51,73,.18),7px 12px 18px rgba(89,50,70,.18);backface-visibility:hidden}
 .diary-cover:before{content:"";position:absolute;inset:15px;border:1px solid rgba(255,246,246,.52);border-radius:3px;pointer-events:none}
 .diary-cover-photo-frame{position:relative;flex:0 0 38%;height:82%;max-height:350px;min-height:250px;padding:9px 9px 25px;background:#fffaf5;transform:rotate(-3deg);box-shadow:0 9px 22px rgba(75,42,60,.24);z-index:1}
