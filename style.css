@@ -5056,3 +5056,21 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-scroll-story .contact-wire-path { stroke-width: 2.6px !important; }
     .contact-scroll-story .contact-rope-braid { stroke-width: .8px !important; }
 }
+
+
+/* SCROLL-DRAW: the rope is hidden until JS measures its real SVG length */
+.contact-scroll-story .contact-wire-canvas {
+    visibility: hidden;
+}
+.contact-scroll-story.contact-rope-ready .contact-wire-canvas {
+    visibility: visible;
+}
+.contact-scroll-story .contact-rope-shadow,
+.contact-scroll-story .contact-wire-path {
+    stroke-dasharray: var(--rope-length) !important;
+    stroke-dashoffset: var(--rope-offset) !important;
+    transition: none !important;
+}
+.contact-scroll-story .contact-rope-braid {
+    display: none !important;
+}
