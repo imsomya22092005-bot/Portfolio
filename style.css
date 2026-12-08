@@ -6634,11 +6634,8 @@ body.portfolio-intro-active { overflow: hidden; }
 .diary-cover>p{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff5f1;font:8px "Courier New",monospace;letter-spacing:1.2px}
 .diary-cover-year{position:absolute;left:0;right:0;bottom:35px;text-align:center;color:#f8e9ed;font:8px "Courier New",monospace;letter-spacing:2px}
 .diary-spine{position:absolute;left:50%;top:0;bottom:0;width:13px;z-index:13;transform:translateX(-50%) translateZ(18px);border-radius:5px;background:linear-gradient(90deg,#9c687f,#e4c4cf 48%,#a16e84);box-shadow:0 0 0 1px rgba(255,255,255,.35),3px 0 7px rgba(92,52,73,.18)}
-.diary-open .diary-leaf-one{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 2.0s forwards}
-.diary-open .diary-leaf-two{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 4.25s forwards}
-.diary-open .diary-leaf-three{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 6.5s forwards}
-.diary-open .diary-leaf-four{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 8.75s forwards}
-.diary-open .diary-leaf-five{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 11s forwards}
+.diary-open .diary-leaf{transition:transform 2.35s cubic-bezier(.22,.72,.2,1),box-shadow 2.35s ease}
+.diary-open .diary-leaf.is-turned{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(-180deg)}
 @keyframes diaryCoverOpen{0%{transform:translateZ(12px) rotateY(0)}100%{transform:translateZ(12px) rotateY(-166deg)}}
 @keyframes diaryPageTurn{0%{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(0)}45%{box-shadow:inset 12px 0 18px rgba(132,91,107,.12),8px 5px 18px rgba(90,58,75,.1)}100%{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(-180deg)}}
 .diary-caption{margin:26px 0 0;color:#a78391;text-align:center;font:italic 18px "Cormorant Garamond",Georgia,serif}
