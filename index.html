@@ -945,21 +945,52 @@
 (() => {
   const diary = document.querySelector("#skills-diary");
   if (!diary) return;
-  const book = diary.querySelector(".diary-book");
-  if (!book) return;
+  const leaves = [...diary.querySelectorAll(".diary-leaf")];
+  if (!leaves.length) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     diary.classList.add("diary-static");
     return;
   }
 
-  let hasOpened = false;
+  let started = false;
+  let inView = false;
+  const wait = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
+
+  const runPages = async () => {
+    while (true) {
+      if (!inView) {
+        await wait(400);
+        continue;
+      }
+
+      // Turn each page slowly, leaving time to see the skill.
+      for (const leaf of leaves) {
+        if (!inView) break;
+        leaf.classList.add("is-turned");
+        await wait(2600);
+      }
+
+      // Let the final spread rest before gently turning pages back.
+      await wait(4200);
+
+      for (const leaf of [...leaves].reverse()) {
+        if (!inView) break;
+        leaf.classList.remove("is-turned");
+        await wait(1900);
+      }
+
+      await wait(2400);
+    }
+  };
+
   const observer = new IntersectionObserver((entries) => {
-    if (hasOpened || !entries.some(entry => entry.isIntersecting)) return;
-    hasOpened = true;
-    diary.classList.add("diary-open");
-    observer.disconnect();
+    inView = entries.some(entry => entry.isIntersecting);
+    if (inView && !started) {
+      started = true;
+      diary.classList.add("diary-open");
+      runPages();
+    }
   }, { threshold: 0.28 });
 
   observer.observe(diary);
