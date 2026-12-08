@@ -6061,4 +6061,17 @@ body.portfolio-intro-active { overflow: hidden; }
   line-height:1.35;
 }
 .about-closing-note p{margin:0;}
-.about-closing-note em{color:#a7657c;font-weight:500;}
+.about-closing-note p:last-child{margin-top:3px;}
+.about-closing-note em{
+  position:relative;
+  display:inline-block;
+  padding:0 .16em .08em;
+  color:#a7657c;
+  font-weight:500;
+  font-style:italic;
+  background-image:linear-gradient( transparent 84%, rgba(167,101,124,.42) 84%, rgba(167,101,124,.42) 90%, transparent 90%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+.about-closing-note em::before{content:"“";margin-right:.06em;}
+.about-closing-note em::after{content:"”";margin-left:.06em;}
