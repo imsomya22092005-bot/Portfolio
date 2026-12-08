@@ -5011,3 +5011,48 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-scroll-story .contact-wire-path { stroke-width: 9; }
     .contact-scroll-story .contact-rope-braid { stroke-width: 2.4; }
 }
+
+
+/* CONTACT WIRE — ONE CONTINUOUS, SMOOTH GOLDEN COIL */
+.contact-scroll-story .contact-wire-canvas {
+    z-index: 2;
+    overflow: visible;
+}
+.contact-scroll-story .contact-wire-svg {
+    overflow: visible;
+}
+.contact-scroll-story .contact-rope-layer {
+    fill: none !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+}
+.contact-scroll-story .contact-rope-shadow {
+    stroke: #d8b384 !important;
+    stroke-width: 7px !important;
+    opacity: .22;
+    filter: drop-shadow(0 0 8px rgba(216,179,132,.22));
+}
+.contact-scroll-story .contact-wire-path {
+    stroke: #d8b384 !important;
+    stroke-width: 3.1px !important;
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(216,179,132,.48));
+}
+.contact-scroll-story .contact-rope-braid {
+    stroke: #f5dfbd !important;
+    stroke-width: 1px !important;
+    stroke-dasharray: none !important;
+    opacity: .72;
+    filter: none;
+}
+.contact-story-orbit {
+    z-index: 1;
+}
+@media (max-width: 768px) {
+    .contact-scroll-story .contact-rope-shadow { stroke-width: 5.5px !important; }
+    .contact-scroll-story .contact-wire-path { stroke-width: 2.6px !important; }
+    .contact-scroll-story .contact-rope-braid { stroke-width: .8px !important; }
+}
