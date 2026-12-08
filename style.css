@@ -6429,8 +6429,8 @@ body.portfolio-intro-active { overflow: hidden; }
 
 
 /* ================= GOAL PAGE: LEARN / BUILD / EXPLORE / CREATE ROADTRIP ================= */
-#goal .goal-roadtrip-scroll{height:350vh;position:relative;margin-top:30px}
-#goal .goal-roadtrip-stage{height:100vh;min-height:620px;position:sticky;top:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 54%,rgba(255,255,255,.88),rgba(250,237,240,.26) 56%,transparent 78%)}
+#goal .goal-roadtrip-scroll{position:relative;margin-top:30px}
+#goal .goal-roadtrip-stage{height:clamp(620px,78vw,820px);min-height:620px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 54%,rgba(255,255,255,.88),rgba(250,237,240,.26) 56%,transparent 78%)}
 #goal .goal-roadtrip-heading{position:absolute;top:7%;left:6%;right:6%;display:flex;justify-content:space-between;color:#b18b99;font:9px "Courier New",monospace;letter-spacing:2px}
 #goal .goal-roadtrip-world{position:absolute;inset:7% 0 5%;width:100%;height:88%;overflow:visible}
 #goal .goal-road-shadow{fill:none;stroke:rgba(111,72,91,.2);stroke-width:112;stroke-linecap:round;filter:blur(18px);transform:translateY(22px)}
