@@ -442,9 +442,9 @@
 
       <div class="diary-cover">
         <div class="diary-cover-stamp">S<span>✳</span></div>
-        <div class="diary-cover-title">little<br><em>by little</em></div>
+        <div class="diary-cover-title">MY<br><em>toolkit</em></div>
         <div class="diary-cover-rule"></div>
-        <p>NOTES ON WHAT I'M LEARNING</p>
+        <p>NOTES FROM MY LEARNING JOURNEY</p>
         <span class="diary-cover-year">VOL. 01 — 2026</span>
       </div>
       <div class="diary-spine"></div>
@@ -948,44 +948,64 @@
   const leaves = [...diary.querySelectorAll(".diary-leaf")];
   if (!leaves.length) return;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    diary.classList.add("diary-static");
-    return;
-  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const originalDepth = leaves.map((_, index) => String(leaves.length - index));
-  leaves.forEach((leaf, index) => { leaf.style.zIndex = originalDepth[index]; });
+  const pageDepths = leaves.map((_, index) => String(leaves.length - index));
+  leaves.forEach((leaf, index) => { leaf.style.zIndex = pageDepths[index]; });
 
   let started = false;
   let inView = false;
   const wait = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
-  const turnDuration = 2450;
+  const turnTime = 2500;
 
-  const runPages = async () => {
+  const playDiary = async () => {
     while (true) {
-      if (!inView) { await wait(400); continue; }
+      if (!inView) { await wait(350); continue; }
 
+      // Closed cover opens to reveal the two-page spread.
+      diary.classList.add("diary-open");
+      await wait(2600);
+
+      // Turn each skill page slowly, one at a time.
       for (const leaf of leaves) {
         if (!inView) break;
-        leaf.style.zIndex = "20";
+        leaf.style.zIndex = "30";
         leaf.classList.add("is-turned");
-        await wait(turnDuration);
+        await wait(turnTime);
         leaf.style.zIndex = "0";
-        await wait(650);
+        await wait(900);
       }
 
-      await wait(4200);
+      if (!inView) {
+        leaves.forEach((leaf, index) => {
+          leaf.classList.remove("is-turned");
+          leaf.style.zIndex = pageDepths[index];
+        });
+        diary.classList.remove("diary-open");
+        continue;
+      }
 
+      // Hold the final page briefly, then reset the pages before closing.
+      await wait(2600);
       for (const leaf of [...leaves].reverse()) {
         if (!inView) break;
-        leaf.style.zIndex = "20";
+        leaf.style.zIndex = "30";
         leaf.classList.remove("is-turned");
-        await wait(turnDuration);
-        leaf.style.zIndex = originalDepth[leaves.indexOf(leaf)];
-        await wait(450);
+        await wait(turnTime);
+        leaf.style.zIndex = pageDepths[leaves.indexOf(leaf)];
+        await wait(500);
       }
 
-      await wait(2200);
+      if (!inView) {
+        leaves.forEach((leaf, index) => {
+          leaf.classList.remove("is-turned");
+          leaf.style.zIndex = pageDepths[index];
+        });
+      }
+
+      // Close the cover, pause, and begin the complete sequence again.
+      diary.classList.remove("diary-open");
+      await wait(4300);
     }
   };
 
@@ -993,8 +1013,7 @@
     inView = entries.some(entry => entry.isIntersecting);
     if (inView && !started) {
       started = true;
-      diary.classList.add("diary-open");
-      runPages();
+      playDiary();
     }
   }, { threshold: 0.28 });
 
