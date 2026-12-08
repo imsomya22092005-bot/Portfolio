@@ -6032,5 +6032,5 @@ body.portfolio-intro-active { overflow: hidden; }
  .about-carousel-caption{width:min(76vw,350px)}
 }
 @media(prefers-reduced-motion:reduce){
- .about-carousel-slide{transition:none!important}
+ .about-carousel-slide{transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity 1.05s ease,filter 1.05s ease!important}
 }
