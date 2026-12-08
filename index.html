@@ -839,6 +839,50 @@
         }, 8000);
       })();
     </script>
+
+    <!-- AUTOMATIC ABOUT CARD REVEAL -->
+    <script>
+      (() => {
+        const section = document.querySelector(".about-archive");
+        if (!section || !("IntersectionObserver" in window)) return;
+
+        const cards = [
+          section.querySelector(".about-intro-card"),
+          section.querySelector(".about-note-learning"),
+          section.querySelector(".about-note-building"),
+          section.querySelector(".about-society-card"),
+          section.querySelector(".about-bottom-note")
+        ].filter(Boolean);
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const replay = () => {
+          section.classList.remove("about-cards-playing");
+          cards.forEach(card => { card.style.animationDelay = ""; });
+          void section.offsetWidth;
+          cards.forEach((card, index) => {
+            card.style.animationDelay = (index * 420) + "ms";
+          });
+          section.classList.add("about-cards-playing");
+        };
+
+        let hasEntered = false;
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !hasEntered) {
+              hasEntered = true;
+              replay();
+            } else if (!entry.isIntersecting && hasEntered) {
+              hasEntered = false;
+              section.classList.remove("about-cards-playing");
+            }
+          });
+        }, { threshold: 0.18 });
+
+        observer.observe(section);
+      })();
+    </script>
+
 </body>
 
 </html>
