@@ -760,13 +760,25 @@
 
     <!-- ================= CONTACT ================= -->
 
-<section class="contact contact-clean" id="contact">
+<section class="contact contact-clean contact-scroll-story" id="contact">
     <div class="contact-clean-heading">
         <div class="contact-title-wrap">
             <p class="section-number">06 — CONTACT</p>
             <h2>LET'S CONNECT</h2>
         </div>
     </div>
+
+    <svg class="contact-scroll-wire" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="contact-scroll-wire-path" d="M500 155
+            C500 205 690 185 735 250
+            C790 330 655 385 535 340
+            C410 292 325 365 390 445
+            C455 525 650 480 690 570
+            C730 665 570 715 455 650
+            C340 585 225 665 285 755
+            C350 850 560 795 620 875
+            C665 930 570 955 500 1000" />
+    </svg>
 
     <div class="contact-clean-orbit">
         <div class="contact-orbit" aria-label="Contact links">
@@ -888,6 +900,38 @@
         </div>
 
     </footer>
+
+    <!-- SKIPER19-STYLE SCROLL-DRAWN CONTACT LINE -->
+    <script>
+      (() => {
+        const section = document.querySelector(".contact-scroll-story");
+        const path = document.querySelector(".contact-scroll-wire-path");
+        if (!section || !path) return;
+
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = String(length);
+        path.style.strokeDashoffset = String(length);
+
+        let ticking = false;
+        const update = () => {
+          const rect = section.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1,
+            (window.innerHeight - rect.top) / (rect.height + window.innerHeight)
+          ));
+          path.style.strokeDashoffset = String(length * (1 - progress));
+          ticking = false;
+        };
+        const requestUpdate = () => {
+          if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
+          }
+        };
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+        update();
+      })();
+    </script>
 
     <!-- ================= MOBILE NAVBAR SCRIPT ================= -->
 
