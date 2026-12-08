@@ -993,53 +993,53 @@
         const orbit = section?.querySelector(".contact-orbit");
         if (!section || !svg || !path || !orbit) return;
 
-        let length = 0;
-        let frame = 0;
+        let pathLength = 0;
+        let rafId = 0;
 
-        const connectWireToOrbit = () => {
+        const buildWire = (targetX, targetY) => `
+          M 500 835
+          C 500 965 270 965 270 1115
+          C 270 1265 730 1265 730 1115
+          C 730 965 500 965 500 1120
+          C 500 1275 185 1275 185 1435
+          C 185 1595 815 1595 815 1435
+          C 815 1275 500 1275 500 1435
+          C 500 1595 255 1595 255 1755
+          C 255 1915 745 1915 745 1755
+          C 745 1595 500 1595 500 1755
+          C 500 1915 330 1915 330 2040
+          C 330 2155 650 2165 ${targetX} ${targetY}
+        `;
+
+        const updateDrawProgress = () => {
+          rafId = 0;
+          const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
+          const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+          const progress = Math.max(0, Math.min(1, (window.scrollY - sectionTop) / maxScroll));
+          path.style.strokeDashoffset = String(pathLength * (1 - progress));
+        };
+
+        const rebuildWire = () => {
           const svgRect = svg.getBoundingClientRect();
           const orbitRect = orbit.getBoundingClientRect();
           const targetX = ((orbitRect.left + orbitRect.width / 2 - svgRect.left) / svgRect.width) * 1000;
           const targetY = ((orbitRect.top - svgRect.top) / svgRect.height) * 3000;
 
-          // Begin below the heading. The single path is revealed only as the page scrolls.
-          const d = `M500 850
-            C500 990 280 1000 280 1160
-            C280 1320 720 1320 720 1150
-            C720 990 420 1000 420 1180
-            C420 1360 820 1360 820 1530
-            C820 1700 570 1700 570 1530
-            C570 1360 760 1370 760 1550
-            C760 1730 220 1730 220 1910
-            C220 2090 690 2090 690 1910
-            C690 1740 390 1750 390 1930
-            C390 2110 790 2110 790 2280
-            C790 2440 560 2400 540 2240
-            C520 2110 640 2160 ${targetX} ${targetY}`;
-
-          path.setAttribute("d", d);
-          length = path.getTotalLength();
-          path.style.strokeDasharray = String(length);
-          path.style.strokeDashoffset = String(length);
-          updateWire();
+          path.setAttribute("d", buildWire(targetX, targetY));
+          pathLength = path.getTotalLength();
+          path.style.strokeDasharray = String(pathLength);
+          path.style.strokeDashoffset = String(pathLength);
+          updateDrawProgress();
         };
 
-        const updateWire = () => {
-          frame = 0;
-          const rect = section.getBoundingClientRect();
-          const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
-          const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-          path.style.strokeDashoffset = String(length * (1 - progress));
+        const onScroll = () => {
+          if (!rafId) rafId = window.requestAnimationFrame(updateDrawProgress);
         };
 
-        const requestUpdate = () => {
-          if (!frame) frame = window.requestAnimationFrame(updateWire);
-        };
-
-        connectWireToOrbit();
-        window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", connectWireToOrbit);
-        window.addEventListener("load", connectWireToOrbit, { once: true });
+        rebuildWire();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", rebuildWire);
+        window.addEventListener("pageshow", rebuildWire);
       })();
     </script>
 
