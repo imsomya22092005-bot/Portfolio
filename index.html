@@ -178,13 +178,12 @@
                     <p>Being part of Team Conatus, my college's technical society, gives me room to collaborate, explore, and learn alongside people who enjoy building things too.</p>
                     <span class="about-society-foot">COLLABORATE · EXPLORE · GROW</span>
                 </article>
-                <div class="about-bottom-note about-carousel-slide">
-                    <span class="about-bottom-mark">“</span>
-                    <p>Not in a rush to have it all figured out.<br><em>Just excited to see what I can make next.</em></p>
-                    <span class="about-bottom-scribble" aria-hidden="true">✳</span>
-                </div>
             </div>
-            <div class="about-carousel-caption"><span> A LITTLE ABOUT ME </span><span class="about-carousel-counter">01 / 05</span></div>
+            <div class="about-carousel-caption"><span> A LITTLE ABOUT ME </span><span class="about-carousel-counter">01 / 04</span></div>
+        </div>
+        <div class="about-closing-note">
+            <p>Not in a rush to have it all figured out.</p>
+            <p><em>Just excited to see what I can make next.</em></p>
         </div>
     </div>
 </section>
@@ -774,14 +773,13 @@
  const track=section?.querySelector(".about-carousel-track");
  const slides=track?[...track.querySelectorAll(".about-carousel-slide")]:[];
  const counter=section?.querySelector(".about-carousel-counter");
- if(!section||!track||slides.length!==5) return;
+ if(!section||!track||slides.length!==4) return;
  let active=0, timer=null;
  const positions=[
   {x:0,z:0,ry:0,s:1,o:1,b:0},
-  {x:108,z:-145,ry:-25,s:.78,o:.82,b:0},
-  {x:205,z:-300,ry:-38,s:.62,o:.5,b:1},
-  {x:-205,z:-300,ry:38,s:.62,o:.5,b:1},
-  {x:-108,z:-145,ry:25,s:.78,o:.82,b:0}
+  {x:135,z:-145,ry:-25,s:.78,o:.82,b:0},
+  {x:-135,z:-145,ry:25,s:.78,o:.82,b:0},
+  {x:220,z:-300,ry:-38,s:.62,o:.5,b:1}
  ];
  function render(){
   slides.forEach((slide,i)=>{
@@ -794,7 +792,7 @@
    slide.style.pointerEvents=offset===0?"auto":"none";
    slide.setAttribute("aria-hidden",offset===0?"false":"true");
   });
-  if(counter) counter.textContent=String(active+1).padStart(2,"0")+" / 05";
+  if(counter) counter.textContent=String(active+1).padStart(2,"0")+" / 04";
  }
  function advance(){active=(active+1)%slides.length;render();}
  function start(){if(timer) window.clearInterval(timer);timer=window.setInterval(advance,3200);}
