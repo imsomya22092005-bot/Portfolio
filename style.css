@@ -6560,3 +6560,121 @@ body.portfolio-intro-active { overflow: hidden; }
 @media(prefers-reduced-motion:reduce){
  .assembly-orbit,.assembly-sculpture,.assembly-sculpture *,.assembly-spark{animation:none!important}
 }
+
+
+
+/* ================= SKILLS: THE LITTLE LEARNING DIARY ================= */
+.skills-diary{
+ position:relative;display:block!important;overflow:hidden;
+ padding:clamp(78px,9vw,126px) 0 54px!important;
+ color:#684d59;
+ background:radial-gradient(ellipse at 50% 70%,#fffdfb 0%,#fbf1f3 52%,#f4e5e9 100%);
+}
+.diary-intro{width:min(1120px,86%);margin:0 auto;position:relative;z-index:3}
+.diary-eyebrow{display:flex;align-items:center;gap:10px;color:#a87989;font:10px "Courier New",monospace;letter-spacing:2px}
+.diary-eyebrow span{width:7px;height:7px;border-radius:50%;background:#c18b9a;box-shadow:0 0 0 5px #efdde3}
+.diary-intro h2{margin:23px 0 12px;color:#654a56;font:500 clamp(44px,6.2vw,78px)/.94 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em}
+.diary-intro h2 em{color:#b77f91;font-weight:500}
+.diary-subtitle{max-width:440px;color:#9e7c89;font-size:14px;line-height:1.8}
+.diary-scene{min-height:650px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;perspective:1800px;padding:22px 18px 0}
+.diary-scene:before{content:"";position:absolute;width:min(900px,90vw);height:290px;left:50%;top:54%;transform:translate(-50%,-50%) rotateX(72deg);border-radius:50%;background:radial-gradient(ellipse,rgba(151,99,121,.2),rgba(185,133,153,.07) 48%,transparent 72%);filter:blur(8px)}
+.diary-book{position:relative;width:min(760px,86vw);height:430px;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-1deg);filter:drop-shadow(0 32px 28px rgba(104,65,83,.18))}
+.diary-back-cover,.diary-pages-under,.diary-left-page,.diary-right-base,.diary-cover,.diary-leaf{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d}
+.diary-back-cover{left:0;width:100%;border-radius:13px 18px 18px 13px;background:linear-gradient(130deg,#a97589,#d7adbb 35%,#98657d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 15px 25px rgba(92,53,73,.2);transform:translateZ(-17px)}
+.diary-pages-under{left:1%;width:98%;top:7px;height:calc(100% - 14px);border-radius:5px 12px 12px 5px;background:repeating-linear-gradient(to bottom,#fffdf8 0 3px,#e9dce0 3px 4px);transform:translateZ(-8px);box-shadow:0 8px 9px rgba(95,61,78,.18)}
+.diary-left-page{left:0;width:50%;border-radius:8px 0 0 8px;background:linear-gradient(110deg,#fffdf9,#f8f0e9);box-shadow:inset -12px 0 18px rgba(132,91,107,.08);transform:translateZ(-2px)}
+.diary-right-base{left:50%;width:50%;border-radius:0 8px 8px 0;background:linear-gradient(100deg,#f6eee8,#fffdf9 14%,#fffaf5);box-shadow:inset 12px 0 18px rgba(132,91,107,.08);transform:translateZ(-1px);padding:30px 34px}
+.diary-page-mark{display:block;color:#b48a98;font:9px "Courier New",monospace;letter-spacing:1.5px}
+.diary-left-page{padding:30px 34px}
+.diary-left-art{position:absolute;left:50%;top:48%;width:190px;height:190px;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid rgba(184,139,154,.35);border-radius:50%}
+.diary-left-art:before,.diary-left-art:after{content:"";position:absolute;border:1px solid rgba(184,139,154,.3);border-radius:50%;inset:15px;transform:rotate(35deg) scaleX(.58)}
+.diary-left-art:after{transform:rotate(-35deg) scaleX(.58)}
+.diary-left-art span{font-size:65px;color:#c18b9d;text-shadow:0 5px 12px rgba(141,91,113,.18)}
+.diary-left-art i{position:absolute;width:9px;height:9px;border-radius:50%;background:#c18b9d;top:20px;right:27px;box-shadow:0 0 0 5px rgba(193,139,157,.15)}
+.diary-left-art b{position:absolute;bottom:-32px;color:#a77b8c;font:italic 19px/1.05 "Cormorant Garamond",Georgia,serif;text-align:center;letter-spacing:1px}
+.diary-left-foot{position:absolute;bottom:25px;left:34px;color:#b99aa5;font:8px "Courier New",monospace;letter-spacing:1.4px}
+.diary-right-base>p{position:absolute;left:13%;top:45%;color:#795a68;font:italic 25px/1.25 "Cormorant Garamond",Georgia,serif}
+.diary-right-base>p em{color:#b77f91}
+.diary-base-doodle{position:absolute;right:18%;top:25%;font-size:38px;color:#c18b9d}
+.diary-page-number{position:absolute;right:24px;bottom:20px;color:#c1a2ad;font:9px "Courier New",monospace}
+.diary-leaf{left:50%;width:50%;height:100%;transform-origin:left center;transform:translateZ(calc(2px + var(--leaf-depth, 0px))) rotateY(0deg);backface-visibility:hidden;border-left:1px solid #e8d9dc;border-radius:0 8px 8px 0;background:linear-gradient(100deg,#f0e5e4 0%,#fffdf8 9%,#fffaf5 100%);box-shadow:inset 12px 0 18px rgba(132,91,107,.07),2px 4px 8px rgba(90,58,75,.09)}
+.diary-leaf-content{position:absolute;inset:0;padding:30px 34px;backface-visibility:hidden}
+.diary-leaf-content h3{position:absolute;left:34px;top:58%;margin:0;color:#765463;font:500 clamp(28px,4vw,43px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.5px}
+.diary-leaf-content p{position:absolute;left:34px;right:30px;top:72%;margin:0;color:#9b7d88;font:italic 15px/1.55 "Cormorant Garamond",Georgia,serif}
+.diary-skill-art{position:absolute;left:50%;top:39%;width:150px;height:140px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.diary-art-code span{font:58px monospace;color:#b77f91;text-shadow:4px 6px 0 #ead4dc,8px 12px 14px rgba(115,68,88,.18)}
+.diary-art-code i{position:absolute;width:92px;height:92px;border:1px solid #d9b6c3;border-radius:22px;transform:rotate(45deg);box-shadow:inset 0 0 0 8px rgba(255,255,255,.65),8px 12px 22px rgba(110,66,86,.12)}
+.diary-art-code b{position:absolute;right:4px;top:5px;color:#c39aaa;font:10px "Courier New",monospace}
+.diary-art-web i{position:absolute;width:72px;height:93px;border:9px solid #c18da0;border-bottom:0;border-radius:60px 60px 0 0;box-shadow:inset 5px 0 8px #fff,8px 12px 14px rgba(101,59,79,.14)}
+.diary-art-web i:nth-child(2){transform:translate(-27px,10px) translateZ(-15px);opacity:.55}
+.diary-art-web i:nth-child(3){width:38px;height:48px;border-width:6px;transform:translate(39px,28px) translateZ(18px)}
+.diary-art-git i{position:absolute;width:115px;height:4px;border-radius:5px;background:linear-gradient(90deg,#fff,#bd879c);transform:rotate(28deg)}
+.diary-art-git i:nth-child(2){transform:rotate(-32deg)}
+.diary-art-git i:nth-child(3){width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#c18ba0);transform:translate(38px,-23px);box-shadow:0 6px 12px #dfc4ce}
+.diary-art-git b{color:#a8768d;font:32px Georgia;transform:translateZ(20px)}
+.diary-art-js b{font:700 48px monospace;color:#a9788e;text-shadow:3px 4px 0 #ead5dd,7px 9px 12px rgba(115,68,88,.18)}
+.diary-art-js i{position:absolute;width:125px;height:45px;border:2px solid #d2a7b7;border-radius:50%;transform:rotate(-28deg)}
+.diary-art-react i{position:absolute;width:105px;height:42px;border:7px solid transparent;border-left-color:#c18b9f;border-right-color:#e2c4cf;border-radius:50%;box-shadow:0 8px 14px rgba(100,60,80,.1)}
+.diary-art-react i:nth-child(2){transform:rotate(60deg)}
+.diary-art-react i:nth-child(3){transform:rotate(-60deg)}
+.diary-art-react b{color:#b77f91;font-size:16px}
+.diary-leaf-one{z-index:5;--leaf-depth:1px}
+.diary-leaf-two{z-index:4;--leaf-depth:2px}
+.diary-leaf-three{z-index:3;--leaf-depth:3px}
+.diary-leaf-four{z-index:2;--leaf-depth:4px}
+.diary-leaf-five{z-index:1;--leaf-depth:5px}
+.diary-open .diary-cover{animation:diaryCoverOpen 1.65s cubic-bezier(.2,.72,.2,1) forwards}
+.diary-cover{left:50%;width:50%;z-index:12;transform-origin:left center;transform:translateZ(12px) rotateY(0deg);border-radius:0 12px 12px 0;background:linear-gradient(115deg,#d9b2bf 0%,#c18b9e 42%,#a8758b 100%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 9px 0 15px rgba(255,255,255,.32),inset -12px 0 18px rgba(93,51,73,.18),7px 12px 18px rgba(89,50,70,.18);backface-visibility:hidden}
+.diary-cover:before{content:"";position:absolute;inset:15px;border:1px solid rgba(255,246,246,.52);border-radius:3px}
+.diary-cover-stamp{position:absolute;top:48px;left:50%;transform:translateX(-50%);width:42px;height:42px;border:1px solid rgba(255,247,245,.7);border-radius:50%;display:grid;place-items:center;color:#fff8f5;font:16px Georgia}
+.diary-cover-stamp span{position:absolute;font-size:8px;top:4px;right:4px}
+.diary-cover-title{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff9f5;font:500 clamp(35px,5vw,52px)/.84 "Cormorant Garamond",Georgia,serif;letter-spacing:-1px;text-shadow:0 3px 10px rgba(95,54,73,.15)}
+.diary-cover-title em{font-style:italic;color:#f7e7eb}
+.diary-cover-rule{position:absolute;left:32%;right:32%;top:62%;height:1px;background:rgba(255,246,245,.65)}
+.diary-cover>p{position:absolute;left:0;right:0;top:66%;text-align:center;color:#fff5f1;font:8px "Courier New",monospace;letter-spacing:1.2px}
+.diary-cover-year{position:absolute;left:0;right:0;bottom:35px;text-align:center;color:#f8e9ed;font:8px "Courier New",monospace;letter-spacing:2px}
+.diary-spine{position:absolute;left:50%;top:0;bottom:0;width:13px;z-index:13;transform:translateX(-50%) translateZ(18px);border-radius:5px;background:linear-gradient(90deg,#9c687f,#e4c4cf 48%,#a16e84);box-shadow:0 0 0 1px rgba(255,255,255,.35),3px 0 7px rgba(92,52,73,.18)}
+.diary-open .diary-leaf-one{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 2.0s forwards}
+.diary-open .diary-leaf-two{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 4.25s forwards}
+.diary-open .diary-leaf-three{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 6.5s forwards}
+.diary-open .diary-leaf-four{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 8.75s forwards}
+.diary-open .diary-leaf-five{animation:diaryPageTurn 1.15s cubic-bezier(.35,.05,.2,1) 11s forwards}
+@keyframes diaryCoverOpen{0%{transform:translateZ(12px) rotateY(0)}100%{transform:translateZ(12px) rotateY(-166deg)}}
+@keyframes diaryPageTurn{0%{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(0)}45%{box-shadow:inset 12px 0 18px rgba(132,91,107,.12),8px 5px 18px rgba(90,58,75,.1)}100%{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(-180deg)}}
+.diary-caption{margin:26px 0 0;color:#a78391;text-align:center;font:italic 18px "Cormorant Garamond",Georgia,serif}
+.diary-caption span{color:#c18b9e;margin-left:5px}
+.diary-static .diary-cover{transform:translateZ(12px) rotateY(-166deg)}
+.diary-static .diary-leaf{transform:translateZ(calc(2px + var(--leaf-depth,0px))) rotateY(-180deg)}
+@media(max-width:760px){
+ .skills-diary{padding-top:76px!important}
+ .diary-scene{min-height:550px;padding-top:16px;perspective:1200px}
+ .diary-book{width:94vw;height:310px;transform:rotateX(7deg) rotateZ(-1deg) scale(.98)}
+ .diary-left-page,.diary-right-base{padding:20px 16px}
+ .diary-page-mark{font-size:7px;letter-spacing:.8px}
+ .diary-left-art{width:125px;height:125px}
+ .diary-left-art span{font-size:46px}
+ .diary-left-art b{font-size:15px;bottom:-25px}
+ .diary-left-foot{left:16px;bottom:17px;font-size:6px}
+ .diary-right-base>p{font-size:18px}
+ .diary-base-doodle{font-size:27px}
+ .diary-leaf-content{padding:20px 16px}
+ .diary-leaf-content h3{left:16px;top:58%;font-size:clamp(22px,6vw,34px)}
+ .diary-leaf-content p{left:16px;right:13px;top:73%;font-size:12px;line-height:1.35}
+ .diary-skill-art{top:38%;transform:translate(-50%,-50%) scale(.75)}
+ .diary-page-number{right:13px;bottom:14px}
+ .diary-cover-stamp{top:32px;width:31px;height:31px;font-size:12px}
+ .diary-cover-title{font-size:clamp(27px,7vw,39px)}
+ .diary-cover>p{font-size:6px;letter-spacing:.6px}
+ .diary-cover-year{bottom:24px;font-size:6px;letter-spacing:1px}
+ .diary-cover:before{inset:10px}
+ .diary-spine{width:8px}
+}
+@media(max-width:390px){
+ .diary-book{height:280px;width:96vw}
+ .diary-leaf-content p{font-size:10px}
+ .diary-skill-art{scale:.65}
+}
+@media(prefers-reduced-motion:reduce){
+ .diary-open .diary-cover,.diary-open .diary-leaf{animation:none!important}
+ .diary-static .diary-cover{transform:translateZ(12px) rotateY(-166deg)}
+}
