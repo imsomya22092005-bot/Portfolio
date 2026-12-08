@@ -777,7 +777,7 @@
             C730 665 570 715 455 650
             C340 585 225 665 285 755
             C350 850 560 795 620 875
-            C665 930 570 955 500 910" />
+            C665 930 570 855 500 800" />
     </svg>
 
     <div class="contact-clean-orbit">
@@ -916,7 +916,7 @@
         const update = () => {
           const rect = section.getBoundingClientRect();
           const progress = Math.max(0, Math.min(1,
-            (window.innerHeight - rect.top) / (rect.height + window.innerHeight)
+            (window.innerHeight - rect.top) / rect.height
           ));
           path.style.strokeDashoffset = String(length * (1 - progress));
           ticking = false;
