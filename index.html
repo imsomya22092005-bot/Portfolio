@@ -940,6 +940,31 @@
   observer.observe(section);
 })();
 </script>
+
+<script>
+(() => {
+  const diary = document.querySelector("#skills-diary");
+  if (!diary) return;
+  const book = diary.querySelector(".diary-book");
+  if (!book) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) {
+    diary.classList.add("diary-static");
+    return;
+  }
+
+  let hasOpened = false;
+  const observer = new IntersectionObserver((entries) => {
+    if (hasOpened || !entries.some(entry => entry.isIntersecting)) return;
+    hasOpened = true;
+    diary.classList.add("diary-open");
+    observer.disconnect();
+  }, { threshold: 0.28 });
+
+  observer.observe(diary);
+})();
+</script>
 </body>
 
 </html><!-- ================= SKILLS ================= -->
