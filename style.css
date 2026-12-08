@@ -6034,3 +6034,6 @@ body.portfolio-intro-active { overflow: hidden; }
 @media(prefers-reduced-motion:reduce){
  .about-carousel-slide{transition:transform 1.05s cubic-bezier(.2,.72,.18,1),opacity 1.05s ease,filter 1.05s ease!important}
 }
+
+/* Remove the thin decorative underline from the carousel card */
+.about-carousel-slide.about-note-building::after{display:none!important;content:none!important;}
