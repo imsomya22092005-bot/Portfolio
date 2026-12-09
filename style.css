@@ -7698,3 +7698,308 @@ body.portfolio-intro-active { overflow: hidden; }
     transition: none !important;
   }
 }
+
+
+/* ================= FUTURE JOURNEY — MOBILE LAYOUT REFINEMENT ================= */
+@media (max-width: 760px) {
+  .future-chapter {
+    padding: 74px 5.5% 62px;
+    overflow: hidden;
+  }
+
+  .future-inner {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .future-eyebrow {
+    flex-wrap: wrap;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+  }
+
+  .future-heading h2 {
+    font-size: clamp(46px, 11.5vw, 70px);
+    line-height: .96;
+    letter-spacing: -.055em;
+  }
+
+  .future-stage {
+    min-width: 0;
+    gap: 2px;
+    margin-top: 14px;
+  }
+
+  .future-copy {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 0 0;
+  }
+
+  .future-intro {
+    max-width: 34ch;
+    font-size: clamp(19px, 5vw, 24px);
+    line-height: 1.42;
+  }
+
+  .future-description {
+    max-width: 42ch;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .future-signoff {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 8px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+
+  .future-object {
+    width: 100%;
+    max-width: 390px;
+    height: clamp(245px, 72vw, 310px);
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .future-sphere {
+    width: clamp(112px, 34vw, 138px);
+    height: clamp(112px, 34vw, 138px);
+  }
+
+  .future-orbit-one {
+    width: min(66vw, 220px);
+    height: min(30vw, 100px);
+  }
+
+  .future-orbit-two {
+    width: min(88vw, 286px);
+    height: min(43vw, 140px);
+  }
+
+  .future-orbit-three {
+    width: min(98vw, 325px);
+    height: min(62vw, 205px);
+  }
+
+  .future-coordinate {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .coordinate-one {
+    top: 14%;
+    left: 2%;
+  }
+
+  .coordinate-two {
+    right: 1%;
+    bottom: 13%;
+  }
+
+  .future-path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 18px;
+    margin-top: 14px;
+  }
+
+  .future-step {
+    min-width: 0;
+    padding: 20px 8px 5px 0;
+  }
+
+  .future-step h3 {
+    margin: 13px 0 6px;
+    font-size: 25px;
+  }
+
+  .future-step p {
+    max-width: 25ch;
+    font-size: 11px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .future-ending {
+    max-width: 100%;
+    margin-top: 38px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  #goal .goal-roadtrip-scroll {
+    height: 300vh;
+    margin-top: 22px;
+  }
+
+  #goal .goal-roadtrip-stage {
+    min-height: 610px;
+    height: min(100svh, 720px);
+    max-height: 720px;
+  }
+
+  #goal .goal-roadtrip-heading {
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    gap: 12px;
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  #goal .goal-roadtrip-heading span:last-child {
+    text-align: right;
+  }
+
+  #goal .goal-roadtrip-world {
+    inset: 13% -12% 27%;
+    width: 124%;
+    height: 60%;
+    max-width: none;
+    overflow: visible;
+  }
+
+  #goal .goal-roadtrip-caption {
+    left: 7%;
+    right: 7%;
+    bottom: 13%;
+    max-width: none;
+  }
+
+  #goal .goal-roadtrip-caption > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  #goal .goal-roadtrip-caption h3 {
+    margin-top: 6px;
+    font-size: clamp(39px, 11vw, 50px);
+  }
+
+  #goal .goal-roadtrip-caption p {
+    max-width: 34ch;
+    margin-top: 7px;
+    font-size: clamp(15px, 4.3vw, 17px);
+    line-height: 1.35;
+  }
+
+  #goal .goal-roadtrip-footer {
+    left: 7%;
+    right: 7%;
+    bottom: 5%;
+    gap: 12px;
+    align-items: flex-end;
+    font-size: 6.5px;
+    letter-spacing: .7px;
+    line-height: 1.5;
+  }
+
+  #goal .goal-roadtrip-footer span:last-child {
+    text-align: right;
+  }
+
+  #goal .goal-roadtrip-progress {
+    left: 7%;
+    right: 7%;
+    bottom: 2.5%;
+  }
+}
+
+@media (max-width: 420px) {
+  .future-chapter {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .future-heading h2 {
+    font-size: clamp(43px, 11.5vw, 54px);
+  }
+
+  .future-object {
+    height: 255px;
+  }
+
+  .future-coordinate {
+    font-size: 6px;
+    letter-spacing: .7px;
+  }
+
+  .future-path {
+    column-gap: 9px;
+  }
+
+  .future-step h3 {
+    font-size: 23px;
+  }
+
+  #goal .goal-roadtrip-stage {
+    min-height: 590px;
+  }
+
+  #goal .goal-roadtrip-heading {
+    font-size: 6px;
+    letter-spacing: .55px;
+  }
+
+  #goal .goal-roadtrip-world {
+    inset: 15% -16% 29%;
+    width: 132%;
+    height: 57%;
+  }
+
+  #goal .goal-roadtrip-caption {
+    bottom: 14%;
+  }
+
+  #goal .goal-roadtrip-caption p {
+    max-width: 30ch;
+  }
+
+  #goal .goal-roadtrip-footer {
+    font-size: 6px;
+    letter-spacing: .45px;
+  }
+}
+
+@media (max-width: 360px) {
+  #goal .goal-roadtrip-stage {
+    min-height: 575px;
+  }
+
+  #goal .goal-roadtrip-world {
+    inset: 17% -20% 31%;
+    width: 140%;
+    height: 54%;
+  }
+
+  #goal .goal-roadtrip-caption {
+    bottom: 15%;
+  }
+
+  #goal .goal-roadtrip-caption h3 {
+    font-size: 40px;
+  }
+
+  #goal .goal-roadtrip-footer {
+    gap: 7px;
+    font-size: 5.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .future-sphere,
+  .future-step {
+    animation: none !important;
+  }
+
+  #goal .goal-car-wheel {
+    animation: none !important;
+  }
+}
