@@ -15,6 +15,7 @@
 <body>
 
     <div class="portfolio-opening" id="portfolio-opening" aria-label="Portfolio opening animation">
+        <button class="portfolio-opening-skip" id="portfolio-opening-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
         <svg viewBox="0 0 1400 420" role="img" aria-label="Portfolio">
             <defs>
                 <linearGradient id="portfolio-reflection" x1="0" y1="0" x2="0" y2="1">
@@ -946,13 +947,28 @@
     <script>
       (function () {
         const intro = document.getElementById("portfolio-opening");
+        const skip = document.getElementById("portfolio-opening-skip");
         if (!intro) return;
+
         document.body.classList.add("portfolio-intro-active");
-        window.setTimeout(function () {
+        let finished = false;
+        let removeTimer;
+
+        function closeIntro() {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(removeTimer);
           intro.classList.add("is-leaving");
           document.body.classList.remove("portfolio-intro-active");
-          window.setTimeout(function () { intro.remove(); }, 650);
-        }, 8000);
+          removeTimer = window.setTimeout(function () {
+            intro.remove();
+          }, 450);
+        }
+
+        if (skip) skip.addEventListener("click", closeIntro);
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(closeIntro, reducedMotion ? 500 : 2300);
       })();
     </script>
 
