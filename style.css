@@ -8103,3 +8103,154 @@ body.portfolio-intro-active { overflow: hidden; }
         height: 38px;
     }
 }
+
+/* ================= CONTACT SCROLL STORY — MOBILE FIT ================= */
+@media (max-width: 760px) {
+  .contact.contact-scroll-story {
+    min-height: 250svh;
+    height: 250svh;
+    overflow: clip;
+  }
+
+  .contact-scroll-story .contact-clean-heading {
+    top: 8svh;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .contact-scroll-story .contact-clean-heading h2 {
+    font-size: clamp(32px, 10.2vw, 70px);
+    line-height: .98;
+    letter-spacing: -.07em;
+    white-space: nowrap;
+  }
+
+  .contact-scroll-wire {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .contact-scroll-wire-path {
+    stroke-width: 3.5;
+  }
+
+  .contact-scroll-story .contact-clean-orbit {
+    top: 80%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-scroll-story .contact-orbit {
+    --orbit-radius: clamp(82px, 23vw, 142px);
+    width: min(86vw, 360px);
+    max-width: 360px;
+  }
+
+  .contact-scroll-story .contact-orbit-link {
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+  }
+
+  .contact-scroll-story .contact-orbit-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .contact-scroll-story .contact-orbit-logo img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contact-scroll-story .contact-orbit-email .contact-orbit-logo img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-scroll-story .contact-orbit-linkedin .contact-linkedin-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contact-scroll-story .contact-orbit-center {
+    width: 62%;
+    min-height: 48%;
+    gap: 7px;
+  }
+
+  .contact-scroll-story .contact-orbit-center span {
+    font-size: clamp(58px, 16vw, 78px);
+  }
+
+  .contact-scroll-story .contact-orbit-center small {
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: .14em;
+  }
+}
+
+@media (max-width: 390px) {
+  .contact-scroll-story .contact-clean-heading {
+    top: 7svh;
+  }
+
+  .contact-scroll-story .contact-clean-heading h2 {
+    font-size: clamp(31px, 10vw, 39px);
+    letter-spacing: -.075em;
+  }
+
+  .contact-scroll-story .contact-orbit {
+    --orbit-radius: 82px;
+    width: min(88vw, 340px);
+  }
+
+  .contact-scroll-story .contact-orbit-link {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+  }
+
+  .contact-scroll-story .contact-orbit-logo {
+    width: 57px;
+    height: 57px;
+  }
+
+  .contact-scroll-story .contact-orbit-center small {
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 340px) {
+  .contact-scroll-story .contact-clean-heading h2 {
+    font-size: 30px;
+  }
+
+  .contact-scroll-story .contact-orbit {
+    --orbit-radius: 78px;
+    width: 90vw;
+  }
+
+  .contact-scroll-story .contact-orbit-link {
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+  }
+
+  .contact-scroll-story .contact-orbit-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .contact-scroll-story .contact-orbit-center span {
+    font-size: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-scroll-story .contact-scroll-wire-path {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
