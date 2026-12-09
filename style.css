@@ -4649,7 +4649,7 @@ body.portfolio-intro-active { overflow: hidden; }
     stroke-linejoin: round;
     stroke-dasharray: 650;
     stroke-dashoffset: 650;
-    animation: intro-letter-draw 650ms ease-out forwards;
+    animation: intro-letter-draw 420ms ease-out forwards;
     animation-delay: calc(var(--letter-index, 0) * 100ms);
 }
 .portfolio-opening .intro-letter:nth-of-type(1) { --letter-index: 0; }
@@ -4664,18 +4664,18 @@ body.portfolio-intro-active { overflow: hidden; }
 
 .portfolio-opening .intro-letter {
     animation:
-      intro-letter-draw 650ms ease-out forwards,
-      intro-letter-fill 520ms ease forwards;
+      intro-letter-draw 420ms ease-out forwards,
+      intro-letter-fill 350ms ease forwards;
     animation-delay:
       calc(var(--letter-index, 0) * 100ms),
-      calc(4050ms + var(--letter-index, 0) * 260ms);
+      calc(700ms + var(--letter-index, 0) * 70ms);
 }
 .portfolio-opening .intro-reflection-letter {
     fill: url(#portfolio-reflection);
     stroke: none;
     opacity: 0;
-    animation: intro-reflection-show 700ms ease forwards;
-    animation-delay: calc(4200ms + var(--letter-index, 0) * 260ms);
+    animation: intro-reflection-show 420ms ease forwards;
+    animation-delay: calc(850ms + var(--letter-index, 0) * 70ms);
 }
 .portfolio-opening .intro-reflection-letter:nth-of-type(1) { --letter-index: 0; }
 .portfolio-opening .intro-reflection-letter:nth-of-type(2) { --letter-index: 1; }
