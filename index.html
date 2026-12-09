@@ -50,11 +50,11 @@
     <nav class="navbar">
 
 
-        <button class="menu-toggle" id="menu-toggle">
-            ☰
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+            <span aria-hidden="true">☰</span>
         </button>
 
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-navigation">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -796,8 +796,29 @@
         const menuToggle = document.getElementById("menu-toggle");
         const navLinks = document.querySelector(".nav-links");
 
+        const setMenuOpen = (isOpen) => {
+            navLinks.classList.toggle("active", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        };
+
         menuToggle.addEventListener("click", () => {
-            navLinks.classList.toggle("active");
+            setMenuOpen(!navLinks.classList.contains("active"));
+        });
+
+        navLinks.addEventListener("click", (event) => {
+            if (event.target.closest("a")) setMenuOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && navLinks.classList.contains("active")) {
+                setMenuOpen(false);
+                menuToggle.focus();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 768) setMenuOpen(false);
         });
 
     </script>
