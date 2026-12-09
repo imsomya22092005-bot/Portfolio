@@ -7188,6 +7188,35 @@ html.js .portfolio-opening {
         font-size: 8px;
     }
 }
+
+/* MOBILE HERO LABEL — KEEP THE PORTFOLIO WORD FULLY IN VIEW */
+@media (max-width: 760px) {
+    .intro.intro-redesign .hero-bottom-bar {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-right: 2px;
+        padding-left: 2px;
+    }
+    .intro.intro-redesign .hero-bottom-bar > span {
+        display: block;
+        max-width: 100%;
+        white-space: nowrap;
+        font-size: clamp(7px, 2vw, 9px);
+        letter-spacing: clamp(.06em, .3vw, .1em);
+        line-height: 1.5;
+    }
+}
+@media (max-width: 390px) {
+    .intro.intro-redesign .hero-bottom-bar > span {
+        font-size: 7px;
+        letter-spacing: .055em;
+    }
+}
+
 @media (max-width: 390px) {
     .intro.intro-redesign .hero-name {
         font-size: clamp(64px, 17vw, 76px);
