@@ -8548,3 +8548,32 @@ body.portfolio-intro-active { overflow: hidden; }
     .contact-invitation { max-width: 92%; font-size: 14px; line-height: 1.7; }
     .contact-invitation a { overflow-wrap: anywhere; }
 }
+
+/* Footer contrast refinement */
+.footer-brand p,
+.footer .quick-links-grid a,
+.footer .footer-connect a {
+    color: #805b65;
+}
+
+.footer-links h3,
+.footer-connect h3,
+.footer-brand h3 span {
+    color: #985c70;
+}
+
+.footer .quick-links-grid a:hover,
+.footer .footer-connect a:hover,
+.footer .back-top:hover {
+    color: #673d4b;
+}
+
+.footer .back-top {
+    color: #805064;
+}
+
+.footer a:focus-visible {
+    outline: 2px solid #985c70;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
