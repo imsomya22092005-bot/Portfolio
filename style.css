@@ -8460,3 +8460,60 @@ body.portfolio-intro-active { overflow: hidden; }
   min-width: 44px;
   min-height: 44px;
 }
+
+
+/* ================= ABOUT CAROUSEL — MANUAL + ACCESSIBLE CONTROLS ================= */
+.about-carousel-controls {
+  position: relative;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(420px, 100%);
+  margin: 16px auto 0;
+}
+.about-carousel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d9bbc4;
+  border-radius: 2px;
+  background: rgba(255, 250, 248, .92);
+  color: #684b55;
+  font: 600 12px/1.2 Arial, sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.about-carousel-button:hover {
+  border-color: #a96e82;
+  background: #f6e9ec;
+}
+.about-carousel-button:focus-visible {
+  outline: 2px solid #a96e82;
+  outline-offset: 3px;
+}
+.about-carousel-play {
+  min-width: 132px;
+}
+@media (max-width: 700px) {
+  .about-carousel { min-height: 480px; }
+  .about-carousel-controls {
+    width: min(78vw, 340px);
+    margin-top: 12px;
+    gap: 8px;
+  }
+  .about-carousel-button { min-height: 44px; padding: 0 10px; }
+  .about-carousel-play { min-width: 124px; }
+}
+@media (max-width: 390px) {
+  .about-carousel { min-height: 470px; }
+  .about-carousel-controls { width: 80vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-carousel-button { transition: none; }
+}
