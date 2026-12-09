@@ -7056,3 +7056,138 @@ body.portfolio-intro-active { overflow: hidden; }
         margin-left: auto;
     }
 }
+
+
+/* HERO — MOBILE LAYOUT REFINEMENT */
+@media (max-width: 760px) {
+    .intro.intro-redesign {
+        padding-top: clamp(42px, 9vw, 58px);
+        padding-bottom: 22px;
+    }
+    .intro.intro-redesign .hero-layout {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+    .intro.intro-redesign .hero-copy {
+        width: 100%;
+        max-width: none;
+    }
+    .intro.intro-redesign .hero-name {
+        max-width: 100%;
+        font-size: clamp(72px, 16vw, 112px);
+        line-height: .82;
+        overflow-wrap: normal;
+    }
+    .intro.intro-redesign .hero-role {
+        max-width: 100%;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+    .intro.intro-redesign .intro-description {
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.75;
+    }
+    .intro.intro-redesign .hero-actions {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+    .intro.intro-redesign .hero-actions .btn {
+        width: auto;
+        max-width: none;
+        min-height: 44px;
+        white-space: nowrap;
+    }
+    .intro.intro-redesign .hero-resume-link {
+        width: auto;
+        flex-basis: 100%;
+        max-width: max-content;
+        margin-top: 1px;
+    }
+    .intro.intro-redesign .hero-footnote {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        margin-top: 26px;
+        font-size: 9px;
+    }
+    .intro.intro-redesign .hero-visual {
+        width: 100%;
+        min-width: 0;
+        height: clamp(360px, 100vw, 470px);
+        min-height: 0;
+        margin: 12px auto 0;
+        overflow: visible;
+    }
+    .intro.intro-redesign .hero-photo-frame {
+        width: min(72%, 320px);
+        height: 86%;
+        max-height: none;
+        min-width: 0;
+    }
+    .intro.intro-redesign .hero-profile-image {
+        flex: 1 1 auto;
+        min-height: 0;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+    .intro.intro-redesign .hero-backdrop-word {
+        max-width: 100%;
+        font-size: clamp(58px, 13vw, 100px);
+    }
+    .intro.intro-redesign .hero-float-card {
+        max-width: 42%;
+        padding: 10px 11px;
+        font-size: 8px;
+    }
+    .intro.intro-redesign .hero-side-note {
+        right: 0;
+        font-size: 7px;
+    }
+    .intro.intro-redesign .hero-bottom-bar {
+        width: 100%;
+        margin-top: 8px;
+        padding-top: 14px;
+        font-size: 8px;
+    }
+}
+@media (max-width: 390px) {
+    .intro.intro-redesign .hero-name {
+        font-size: clamp(64px, 17vw, 76px);
+    }
+    .intro.intro-redesign .hero-actions {
+        gap: 8px;
+    }
+    .intro.intro-redesign .hero-actions .btn {
+        padding: 10px 11px;
+        font-size: 10px;
+        gap: 8px;
+    }
+    .intro.intro-redesign .hero-visual {
+        height: 360px;
+    }
+    .intro.intro-redesign .hero-photo-frame {
+        width: min(74%, 275px);
+        padding: 10px 10px 0;
+    }
+    .intro.intro-redesign .hero-photo-topline {
+        font-size: 7px;
+        letter-spacing: .08em;
+    }
+    .intro.intro-redesign .hero-float-card-top {
+        left: 0;
+    }
+    .intro.intro-redesign .hero-float-card-bottom {
+        right: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .intro.intro-redesign .hero-copy,
+    .intro.intro-redesign .hero-visual,
+    .intro.intro-redesign .hero-orbit {
+        animation: none !important;
+    }
+}
