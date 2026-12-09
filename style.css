@@ -8254,3 +8254,12 @@ body.portfolio-intro-active { overflow: hidden; }
   }
 }
 
+
+
+/* Improve contrast for the name in the contact orbit centre */
+.contact-orbit-center small {
+    color: #87465b !important;
+    opacity: 1;
+    font-weight: 600;
+    text-shadow: 0 1px 5px rgba(255, 247, 246, .7);
+}
