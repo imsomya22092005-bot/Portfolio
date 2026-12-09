@@ -4601,11 +4601,21 @@ body.portfolio-intro-active { overflow: hidden; }
     place-items: center;
     overflow: hidden;
     background: #fff7f6;
-    opacity: 1;
-    visibility: visible;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transition: opacity 450ms ease, visibility 450ms ease;
 }
-.portfolio-opening.is-leaving { opacity: 0; visibility: hidden; }
+html.js .portfolio-opening {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.portfolio-opening.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
 .portfolio-opening-skip {
     position: absolute;
     top: clamp(18px, 4vh, 34px);
