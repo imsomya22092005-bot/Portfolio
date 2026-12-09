@@ -5880,18 +5880,47 @@ body.portfolio-intro-active { overflow: hidden; }
 .education-end-note{display:flex;align-items:center;justify-content:center;gap:16px;margin:45px 0 0;color:#987b85}
 .education-end-note span{width:42px;height:1px;background:#d5aab6}
 .education-end-note p{margin:0;font:italic 500 21px "Cormorant Garamond",Georgia,serif}
-.education-chapters.education-is-revealing .education-chapter{
-  animation:education-cube-arrive 1.35s cubic-bezier(.2,.72,.18,1) both;
+/* True 3D cube-style entrance: front panel rotates in with a visible side face. */
+.education-timeline{perspective:1500px;transform-style:preserve-3d}
+.education-chapter{
+  position:relative;
+  perspective:1500px;
   transform-style:preserve-3d;
+  transform-origin:left center;
   backface-visibility:hidden;
-  transform-origin:center center;
 }
-.education-chapter{perspective:1200px;transform-style:preserve-3d}
+.education-chapter::after{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  right:-27px;
+  width:54px;
+  height:100%;
+  border:1px solid rgba(174,119,139,.48);
+  background:linear-gradient(180deg,#d9b4c0 0%,#bd899d 48%,#a8758b 100%);
+  box-shadow:inset 8px 0 16px rgba(91,52,68,.12);
+  transform:rotateY(90deg);
+  transform-origin:left center;
+  backface-visibility:hidden;
+  pointer-events:none;
+}
+.education-chapters.education-is-revealing .education-chapter{
+  animation:education-cube-arrive 1.55s cubic-bezier(.2,.72,.18,1) both;
+}
+.education-chapters.education-is-revealing .education-chapter::after{
+  animation:education-cube-side 1.55s cubic-bezier(.2,.72,.18,1) both;
+}
 @keyframes education-cube-arrive{
-  0%{opacity:0;transform:perspective(1200px) rotateY(-88deg) translate3d(70px,18px,-120px) scale(.88);filter:blur(3px)}
-  58%{opacity:1;transform:perspective(1200px) rotateY(12deg) translate3d(-8px,0,24px) scale(1.015);filter:blur(0)}
-  78%{transform:perspective(1200px) rotateY(-4deg) translate3d(2px,0,0) scale(.998)}
-  100%{opacity:1;transform:perspective(1200px) rotateY(0deg) translate3d(0,0,0) scale(1);filter:none}
+  0%{opacity:0;transform:rotateY(-88deg) translate3d(32px,0,-90px) scale(.94);filter:blur(2px)}
+  48%{opacity:1;transform:rotateY(8deg) translate3d(-5px,0,18px) scale(1.01);filter:blur(0)}
+  72%{transform:rotateY(-3deg) translate3d(2px,0,0) scale(.998)}
+  100%{opacity:1;transform:rotateY(0deg) translate3d(0,0,0) scale(1);filter:none}
+}
+@keyframes education-cube-side{
+  0%{opacity:1;filter:brightness(.72)}
+  48%{opacity:.9;filter:brightness(.9)}
+  100%{opacity:0;filter:brightness(1)}
 }
 .education-chapter-current .education-orbit-ring-one{animation:education-orbit-turn 18s linear infinite}
 .education-chapter-current .education-orbit-ring-two{animation:education-orbit-turn 24s linear infinite reverse}
