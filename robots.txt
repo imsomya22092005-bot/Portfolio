@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://imsomya22092005-bot.github.io/Portfolio/sitemap.xml
