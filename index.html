@@ -9,6 +9,8 @@
     <meta name="author" content="Somya Saloni">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://imsomya22092005-bot.github.io/Portfolio/">
+    <meta name="theme-color" content="#fff7f6">
+    <meta property="og:locale" content="en_IN">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Somya Saloni Portfolio">
@@ -25,6 +27,22 @@
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Somya Saloni",
+      "url": "https://imsomya22092005-bot.github.io/Portfolio/",
+      "image": "https://imsomya22092005-bot.github.io/Portfolio/profile.png",
+      "description": "Computer Science undergraduate building responsive and interactive web experiences with HTML, CSS, JavaScript and React.",
+      "sameAs": [
+        "https://github.com/imsomya22092005-bot",
+        "https://www.linkedin.com/in/somya-saloni-240b55432/"
+      ],
+      "knowsAbout": ["HTML5", "CSS3", "JavaScript", "React.js", "Git", "GitHub"]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +50,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <div class="portfolio-opening" id="portfolio-opening" aria-label="Portfolio opening animation">
         <button class="portfolio-opening-skip" id="portfolio-opening-skip" type="button">Skip intro <span aria-hidden="true">→</span></button>
@@ -88,7 +107,9 @@
     </nav>
 
 
-    <!-- ================= INTRO / HOME ================= -->
+    <main id="main-content">
+
+<!-- ================= INTRO / HOME ================= -->
 
     <section class="intro intro-redesign" id="home">
     <div class="hero-grain" aria-hidden="true"></div>
@@ -131,7 +152,7 @@
                     <span>THE CREATIVE SIDE</span>
                     <span>A PERSONAL SPACE</span>
                 </div>
-                <img src="profile.png" alt="Somya Saloni" class="hero-profile-image">
+                <img src="profile.png" alt="Somya Saloni" class="hero-profile-image" fetchpriority="high" decoding="async">
                 <div class="hero-photo-caption">
                     <span>CURIOUS BY NATURE</span>
                     
@@ -478,7 +499,7 @@
 
     <div class="project-navigation">
       <div class="project-progress"><span id="project-current">01</span><span class="progress-track"><i id="project-progress-fill"></i></span><span>05</span></div>
-      <div class="project-nav-buttons"><button type="button" id="project-prev" aria-label="Previous project">←</button><button type="button" id="project-next" aria-label="Next project">→</button></div>
+      <div class="project-nav-buttons"><button type="button" id="project-prev" aria-label="Previous project">←</button><button type="button" id="project-autoplay" aria-label="Pause project autoplay" aria-pressed="false">Pause autoplay</button><button type="button" id="project-next" aria-label="Next project">→</button></div>
       <div class="project-dots" id="project-dots" aria-label="Choose a project"><button class="is-active" type="button" data-go="0" aria-label="Show project 1"></button><button type="button" data-go="1" aria-label="Show project 2"></button><button type="button" data-go="2" aria-label="Show project 3"></button><button type="button" data-go="3" aria-label="Show project 4"></button><button type="button" data-go="4" aria-label="Show project 5"></button></div>
     </div>
   </div>
@@ -535,6 +556,8 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <!-- ================= FOOTER ================= -->
 
@@ -712,13 +735,16 @@
         const fill = document.getElementById("project-progress-fill");
         const previous = document.getElementById("project-prev");
         const next = document.getElementById("project-next");
+        const autoplay = document.getElementById("project-autoplay");
         const showcase = document.querySelector(".project-showcase");
-        if (!section || !slides.length || !previous || !next || !showcase) return;
+        if (!section || !slides.length || !previous || !next || !showcase || !autoplay) return;
 
         let active = 0;
         let timer = null;
         let inView = false;
         let paused = false;
+        let userPaused = false;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const interval = 4500;
 
         const showProject = (index) => {
@@ -743,15 +769,29 @@
         };
         const startAuto = () => {
           stopAuto();
-          if (!inView || paused || document.hidden ||
-              window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          updateAutoplayButton();
+          if (!inView || paused || userPaused || document.hidden || reducedMotion.matches) return;
           timer = window.setInterval(() => showProject(active + 1), interval);
         };
+        const updateAutoplayButton = () => {
+          const motionDisabled = reducedMotion.matches;
+          autoplay.disabled = motionDisabled;
+          autoplay.textContent = motionDisabled ? "Autoplay off" : userPaused ? "Resume autoplay" : "Pause autoplay";
+          autoplay.setAttribute("aria-label", motionDisabled ? "Autoplay disabled by reduced motion preference" : userPaused ? "Resume project autoplay" : "Pause project autoplay");
+          autoplay.setAttribute("aria-pressed", String(userPaused));
+        };
+
         const manualChange = (index) => {
           showProject(index);
           startAuto();
         };
 
+        autoplay.addEventListener("click", () => {
+          userPaused = !userPaused;
+          updateAutoplayButton();
+          startAuto();
+        });
+        reducedMotion.addEventListener?.("change", startAuto);
         previous.addEventListener("click", () => manualChange(active - 1));
         next.addEventListener("click", () => manualChange(active + 1));
         dots.forEach(dot => dot.addEventListener("click", () => manualChange(Number(dot.dataset.go))));
@@ -777,6 +817,7 @@
         observer.observe(section);
 
         showProject(0);
+        updateAutoplayButton();
       })();
     </script>
 
