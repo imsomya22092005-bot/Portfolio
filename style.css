@@ -8088,3 +8088,18 @@ body.portfolio-intro-active { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .about-carousel-slide { transition: none !important; }
 }
+
+
+/* LinkedIn mark is inline SVG so it never depends on an external image host */
+.contact-clean .contact-orbit-linkedin .contact-linkedin-mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+}
+@media (max-width: 768px) {
+    .contact-clean .contact-orbit-linkedin .contact-linkedin-mark {
+        width: 38px;
+        height: 38px;
+    }
+}
