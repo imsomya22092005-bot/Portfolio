@@ -1,26 +1,25 @@
 # Personal Portfolio – Somya Saloni
 
-A personal portfolio website showcasing my skills, projects, education, goals, and interests in technology and web development.
+A personal portfolio website showcasing my frontend development work, selected projects, education, learning journey, and ways to connect.
 
-## Technologies Used
+## Built With
 
-- HTML
-- CSS
-- Javascript
-- React.js
+- HTML5
+- CSS3
+- JavaScript
+
+The portfolio website itself is built with HTML, CSS, and vanilla JavaScript. React.js is part of my frontend skill set and is used in projects showcased in the portfolio.
 
 ## Features
 
-- Responsive design
-- Modern dark theme
-- Animated elements
-- About Me section
-- Skills section
-- Projects section
-- Education section
-- Goal section
-- Contact section
+- Responsive portfolio layout
+- Light pink visual theme
+- Interactive sections and animations
+- About and skills sections
+- Selected projects with live demos and source links
+- Education and learning journey
+- Contact links
 
 ## Live Website
 
-https://imsomya22092005-bot.github.io/Portfolio/
+[Visit my portfolio](https://imsomya22092005-bot.github.io/Portfolio/)
