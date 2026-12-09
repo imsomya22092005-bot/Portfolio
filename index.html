@@ -713,8 +713,10 @@
         const showProject = (index) => {
           active = (index + slides.length) % slides.length;
           slides.forEach((slide, i) => {
-            slide.classList.toggle("is-active", i === active);
-            slide.setAttribute("aria-hidden", i === active ? "false" : "true");
+            const isActive = i === active;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+            slide.inert = !isActive;
           });
           dots.forEach((dot, i) => {
             dot.classList.toggle("is-active", i === active);
