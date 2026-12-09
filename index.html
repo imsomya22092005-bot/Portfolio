@@ -199,7 +199,15 @@
                     <span class="about-society-foot">COLLABORATE · EXPLORE · GROW</span>
                 </article>
             </div>
-            <div class="about-carousel-caption"><span> A LITTLE ABOUT ME </span><span class="about-carousel-counter">01 / 04</span></div>
+            <div class="about-carousel-caption">
+                <span>A LITTLE ABOUT ME</span>
+                <span class="about-carousel-counter" aria-live="polite" aria-atomic="true">01 / 04</span>
+            </div>
+            <div class="about-carousel-controls" role="group" aria-label="About slides controls">
+                <button class="about-carousel-button" id="about-carousel-prev" type="button" aria-label="Previous about slide">←</button>
+                <button class="about-carousel-button about-carousel-play" id="about-carousel-play" type="button" aria-pressed="false">Pause autoplay</button>
+                <button class="about-carousel-button" id="about-carousel-next" type="button" aria-label="Next about slide">→</button>
+            </div>
         </div>
         <div class="about-closing-note">
             <p>Not in a rush to have it all figured out.</p>
@@ -805,11 +813,16 @@
 <script>
 (() => {
  const section=document.querySelector(".about-archive");
- const track=section?.querySelector(".about-carousel-track");
+ const carousel=section?.querySelector(".about-carousel");
+ const track=carousel?.querySelector(".about-carousel-track");
  const slides=track?[...track.querySelectorAll(".about-carousel-slide")]:[];
- const counter=section?.querySelector(".about-carousel-counter");
- if(!section||!track||slides.length!==4) return;
- let active=0, timer=null, paused=false;
+ const counter=carousel?.querySelector(".about-carousel-counter");
+ const previous=carousel?.querySelector("#about-carousel-prev");
+ const next=carousel?.querySelector("#about-carousel-next");
+ const play=carousel?.querySelector("#about-carousel-play");
+ if(!section||!carousel||!track||slides.length!==4||!previous||!next||!play) return;
+
+ let active=0, timer=null, userPaused=false, hovered=false, focused=false;
  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
  const desktopPositions=[
   {x:0,z:0,ry:0,s:1,o:1,b:0},
@@ -825,36 +838,59 @@
  ];
  const mobileQuery=window.matchMedia("(max-width:700px)");
  let positions=mobileQuery.matches?mobilePositions:desktopPositions;
+
  function render(){
   slides.forEach((slide,i)=>{
    const offset=(i-active+slides.length)%slides.length;
    const p=positions[offset];
+   const isActive=offset===0;
    slide.style.transform=`translate(-50%,-50%) translate3d(${p.x}%,0,${p.z}px) rotateY(${p.ry}deg) scale(${p.s})`;
    slide.style.opacity=String(p.o);
    slide.style.filter=p.b?`blur(${p.b}px)`:"none";
    slide.style.zIndex=String(10-offset);
-   slide.style.pointerEvents=offset===0?"auto":"none";
-   slide.setAttribute("aria-hidden",offset===0?"false":"true");
+   slide.style.pointerEvents=isActive?"auto":"none";
+   slide.setAttribute("aria-hidden",isActive?"false":"true");
+   slide.inert=!isActive;
   });
   if(counter) counter.textContent=String(active+1).padStart(2,"0")+" / 04";
  }
- function advance(){active=(active+1)%slides.length;render();}
+ function goTo(index){
+  active=(index+slides.length)%slides.length;
+  render();
+  start();
+ }
+ function advance(){goTo(active+1);}
  function stop(){if(timer){window.clearInterval(timer);timer=null;}}
  function start(){
   stop();
-  if(!paused&&!document.hidden&&!reducedMotion.matches){
-   timer=window.setInterval(advance,5000);
+  if(!userPaused&&!hovered&&!focused&&!document.hidden&&!reducedMotion.matches){
+   timer=window.setInterval(advance,7000);
   }
  }
- function pause(){paused=true;stop();}
- function resume(){paused=false;start();}
- render();
- start();
- section.addEventListener("pointerenter",pause);
- section.addEventListener("pointerleave",resume);
- section.addEventListener("focusin",pause);
- section.addEventListener("focusout",event=>{
-  if(!section.contains(event.relatedTarget)) resume();
+ function updatePlayButton(){
+  const isPaused=userPaused||reducedMotion.matches;
+  play.textContent=isPaused?"Resume autoplay":"Pause autoplay";
+  play.setAttribute("aria-pressed",String(userPaused));
+  play.setAttribute("aria-label",isPaused?"Resume automatic slide rotation":"Pause automatic slide rotation");
+ }
+
+ previous.addEventListener("click",()=>goTo(active-1));
+ next.addEventListener("click",()=>goTo(active+1));
+ play.addEventListener("click",()=>{
+  userPaused=!userPaused;
+  updatePlayButton();
+  start();
+ });
+ carousel.addEventListener("pointerenter",()=>{hovered=true;stop();});
+ carousel.addEventListener("pointerleave",()=>{hovered=false;start();});
+ carousel.addEventListener("focusin",()=>{focused=true;stop();});
+ carousel.addEventListener("focusout",event=>{
+  if(!carousel.contains(event.relatedTarget)){focused=false;start();}
+ });
+ carousel.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey) return;
+  if(event.key==="ArrowLeft"){event.preventDefault();goTo(active-1);}
+  if(event.key==="ArrowRight"){event.preventDefault();goTo(active+1);}
  });
  const updateLayout=()=>{
   positions=mobileQuery.matches?mobilePositions:desktopPositions;
@@ -862,10 +898,13 @@
  };
  if(mobileQuery.addEventListener) mobileQuery.addEventListener("change",updateLayout);
  else mobileQuery.addListener(updateLayout);
- const updateMotion=()=>{if(reducedMotion.matches) stop(); else start();};
+ const updateMotion=()=>{updatePlayButton();start();};
  if(reducedMotion.addEventListener) reducedMotion.addEventListener("change",updateMotion);
  else reducedMotion.addListener(updateMotion);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+ render();
+ updatePlayButton();
+ start();
 })();
 </script>
 
