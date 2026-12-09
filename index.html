@@ -663,14 +663,25 @@
     <script>
       (() => {
         const section = document.querySelector(".contact-scroll-story");
+        const svg = document.querySelector(".contact-scroll-wire");
         const path = document.querySelector(".contact-scroll-wire-path");
-        if (!section || !path) return;
+        if (!section || !svg || !path) return;
 
-        const length = path.getTotalLength();
-        path.style.strokeDasharray = String(length);
-        path.style.strokeDashoffset = String(length);
+        const desktopViewBox = "0 0 1000 1000";
+        const desktopPath = path.getAttribute("d");
+        const mobilePath = `M500 820
+          C500 1030 680 980 690 1190
+          C700 1400 340 1320 340 1570
+          C340 1810 660 1740 660 1980
+          C660 2220 370 2200 390 2460
+          C410 2700 650 2650 640 2900
+          C630 3150 360 3120 370 3370
+          C380 3620 650 3600 620 3850
+          C600 4050 540 4140 500 4230`;
 
+        let length = 0;
         let ticking = false;
+
         const update = () => {
           const rect = section.getBoundingClientRect();
           const progress = Math.max(0, Math.min(1,
@@ -679,15 +690,27 @@
           path.style.strokeDashoffset = String(length * (1 - progress));
           ticking = false;
         };
+
+        const updatePathForScreen = () => {
+          const isMobile = window.matchMedia("(max-width: 760px)").matches;
+          svg.setAttribute("viewBox", isMobile ? "0 0 1000 5200" : desktopViewBox);
+          path.setAttribute("d", isMobile ? mobilePath : desktopPath);
+          length = path.getTotalLength();
+          path.style.strokeDasharray = String(length);
+          path.style.strokeDashoffset = String(length);
+          update();
+        };
+
         const requestUpdate = () => {
           if (!ticking) {
             window.requestAnimationFrame(update);
             ticking = true;
           }
         };
+
         window.addEventListener("scroll", requestUpdate, { passive: true });
-        window.addEventListener("resize", requestUpdate);
-        update();
+        window.addEventListener("resize", updatePathForScreen);
+        updatePathForScreen();
       })();
     </script>
 
