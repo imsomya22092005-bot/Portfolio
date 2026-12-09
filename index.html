@@ -963,12 +963,20 @@
  const counter=section?.querySelector(".about-carousel-counter");
  if(!section||!track||slides.length!==4) return;
  let active=0, timer=null;
- const positions=[
+ const desktopPositions=[
   {x:0,z:0,ry:0,s:1,o:1,b:0},
   {x:135,z:-145,ry:-25,s:.78,o:.82,b:0},
   {x:-135,z:-145,ry:25,s:.78,o:.82,b:0},
   {x:220,z:-300,ry:-38,s:.62,o:.5,b:1}
  ];
+ const mobilePositions=[
+  {x:0,z:0,ry:0,s:1,o:1,b:0},
+  {x:78,z:-105,ry:-17,s:.78,o:.78,b:0},
+  {x:-78,z:-105,ry:17,s:.78,o:.78,b:0},
+  {x:142,z:-205,ry:-28,s:.58,o:.34,b:1}
+ ];
+ const mobileQuery=window.matchMedia("(max-width:700px)");
+ let positions=mobileQuery.matches?mobilePositions:desktopPositions;
  function render(){
   slides.forEach((slide,i)=>{
    const offset=(i-active+slides.length)%slides.length;
@@ -987,6 +995,12 @@
  function stop(){if(timer){window.clearInterval(timer);timer=null;}}
  render();
  start();
+ const updateLayout=()=>{
+  positions=mobileQuery.matches?mobilePositions:desktopPositions;
+  render();
+ };
+ if(mobileQuery.addEventListener) mobileQuery.addEventListener("change",updateLayout);
+ else mobileQuery.addListener(updateLayout);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
 })();
 </script>
