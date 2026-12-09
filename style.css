@@ -5880,8 +5880,19 @@ body.portfolio-intro-active { overflow: hidden; }
 .education-end-note{display:flex;align-items:center;justify-content:center;gap:16px;margin:45px 0 0;color:#987b85}
 .education-end-note span{width:42px;height:1px;background:#d5aab6}
 .education-end-note p{margin:0;font:italic 500 21px "Cormorant Garamond",Georgia,serif}
-.education-chapters.education-is-revealing .education-chapter{animation:education-chapter-arrive 1.05s cubic-bezier(.16,.82,.22,1) both}
-@keyframes education-chapter-arrive{0%{opacity:0;transform:translate3d(0,70px,180px) scale(.88);filter:blur(5px)}62%{opacity:1;transform:translate3d(0,-9px,45px) scale(1.025);filter:blur(0)}82%{transform:translate3d(0,2px,-8px) scale(.995)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}}
+.education-chapters.education-is-revealing .education-chapter{
+  animation:education-cube-arrive 1.35s cubic-bezier(.2,.72,.18,1) both;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transform-origin:center center;
+}
+.education-chapter{perspective:1200px;transform-style:preserve-3d}
+@keyframes education-cube-arrive{
+  0%{opacity:0;transform:perspective(1200px) rotateY(-88deg) translate3d(70px,18px,-120px) scale(.88);filter:blur(3px)}
+  58%{opacity:1;transform:perspective(1200px) rotateY(12deg) translate3d(-8px,0,24px) scale(1.015);filter:blur(0)}
+  78%{transform:perspective(1200px) rotateY(-4deg) translate3d(2px,0,0) scale(.998)}
+  100%{opacity:1;transform:perspective(1200px) rotateY(0deg) translate3d(0,0,0) scale(1);filter:none}
+}
 .education-chapter-current .education-orbit-ring-one{animation:education-orbit-turn 18s linear infinite}
 .education-chapter-current .education-orbit-ring-two{animation:education-orbit-turn 24s linear infinite reverse}
 @keyframes education-orbit-turn{to{rotate:360deg}}
