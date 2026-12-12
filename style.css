@@ -8835,3 +8835,89 @@ html.js .portfolio-opening {
 @media (prefers-reduced-motion: reduce) {
   .certificate-preview img, .certificate-view { transition: none; }
 }
+
+
+/* ================= EDUCATION ART — MOBILE SAFE AREA ================= */
+@media (max-width: 760px) {
+  .edu-panel-detail {
+    overflow: hidden;
+  }
+
+  .edu-panel-art {
+    right: 8px;
+    bottom: 17px;
+    width: 116px;
+    height: 116px;
+    transform: none;
+    transform-origin: center;
+    opacity: .78;
+  }
+
+  .edu-panel-art-cse .edu-art-orbit-one {
+    width: 112px;
+    height: 66px;
+  }
+
+  .edu-panel-art-cse .edu-art-orbit-two {
+    width: 122px;
+    height: 74px;
+  }
+
+  .edu-panel-art-cse .edu-art-core {
+    width: 64px;
+    height: 64px;
+    font-size: 21px;
+  }
+
+  .edu-panel-art-cse > small {
+    right: 3px;
+    bottom: 5px;
+    font-size: 6px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 88px;
+    line-height: .9;
+  }
+
+  .edu-panel-art-twelve > small,
+  .edu-panel-art-ten > small {
+    right: 4px;
+    bottom: 13px;
+    font-size: 6px;
+  }
+
+  .edu-panel-art-twelve > i,
+  .edu-panel-art-ten > i {
+    inset: 14px 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .edu-panel-art {
+    right: 5px;
+    bottom: 16px;
+    width: 108px;
+    height: 108px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 360px) {
+  .edu-panel-art {
+    right: 4px;
+    bottom: 16px;
+    width: 100px;
+    height: 100px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 74px;
+  }
+}
