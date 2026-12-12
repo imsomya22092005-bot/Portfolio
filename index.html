@@ -660,6 +660,7 @@
 
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
 
     </div>
@@ -1044,7 +1045,11 @@
    const active=i===index;
    panel.classList.toggle("is-active",active);
    const trigger=panel.querySelector(".edu-panel-trigger");
-   if(trigger) trigger.setAttribute("aria-expanded",String(active));
+   if(trigger) {
+    trigger.setAttribute("aria-expanded",String(active));
+    const label=trigger.querySelector(".edu-panel-open-label");
+    if(label) label.textContent=active?"CHAPTER OPEN":"OPEN CHAPTER ↗";
+   }
   });
  };
  panels.forEach((panel,index)=>{
