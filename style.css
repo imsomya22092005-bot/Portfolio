@@ -9030,3 +9030,78 @@ html.js .portfolio-opening {
     font-size: 56px;
   }
 }
+
+
+/* ================= CERTIFICATE VIEWER — FIT TO SCREEN ================= */
+.certificate-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 58px 18px 38px;
+  box-sizing: border-box;
+  border: 0;
+  background: rgba(48, 30, 38, .94);
+  color: #fff7f6;
+  overflow: hidden;
+  place-items: center;
+}
+.certificate-lightbox[open] {
+  display: grid;
+}
+.certificate-lightbox::backdrop {
+  background: rgba(48, 30, 38, .94);
+}
+.certificate-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1200px);
+  max-height: calc(100dvh - 104px);
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.certificate-lightbox-close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: rgba(255,247,246,.12);
+  color: #fff7f6;
+  font: 300 30px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.certificate-lightbox-hint {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: rgba(255,247,246,.72);
+  font: 10px Arial, sans-serif;
+  letter-spacing: .08em;
+  text-align: center;
+}
+.certificate-lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .certificate-lightbox {
+    padding: max(54px, calc(env(safe-area-inset-top) + 48px)) 10px max(42px, calc(env(safe-area-inset-bottom) + 34px));
+  }
+  .certificate-lightbox-image {
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
