@@ -323,7 +323,7 @@
 
     <div class="certificates-list">
       <article class="certificate-entry">
-        <a class="certificate-preview" href="certificates/AI-Tools-Workshop.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open AI Tools and ChatGPT Workshop certificate">
+        <a class="certificate-preview" href="certificates/AI-Tools-Workshop.jpg" aria-label="View AI Tools and ChatGPT Workshop certificate">
           <img src="certificates/AI-Tools-Workshop.jpg" alt="be10x AI Tools and ChatGPT Workshop certificate awarded to Somya Saloni" loading="lazy" decoding="async">
           <span class="certificate-view">VIEW CERTIFICATE ↗</span>
         </a>
@@ -336,7 +336,7 @@
       </article>
 
       <article class="certificate-entry">
-        <a class="certificate-preview" href="certificates/Introduction-to-Generative-AI-and-Agents.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Introduction to Generative AI and Agents certificate">
+        <a class="certificate-preview" href="certificates/Introduction-to-Generative-AI-and-Agents.jpg" aria-label="View Introduction to Generative AI and Agents certificate">
           <img src="certificates/Introduction-to-Generative-AI-and-Agents.jpg" alt="Microsoft Learn Introduction to generative AI and agents certificate awarded to Somya Saloni" loading="lazy" decoding="async">
           <span class="certificate-view">VIEW CERTIFICATE ↗</span>
         </a>
@@ -349,7 +349,7 @@
       </article>
 
       <article class="certificate-entry">
-        <a class="certificate-preview" href="certificates/Data-Structures-and-Algorithms-Training.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Data Structures and Algorithms Training certificate">
+        <a class="certificate-preview" href="certificates/Data-Structures-and-Algorithms-Training.jpg" aria-label="View Data Structures and Algorithms Training certificate">
           <img src="certificates/Data-Structures-and-Algorithms-Training.jpg" alt="Coding Blocks 40-hour Data Structures and Algorithms training certificate awarded to Somya Saloni" loading="lazy" decoding="async">
           <span class="certificate-view">VIEW CERTIFICATE ↗</span>
         </a>
@@ -1092,6 +1092,51 @@
 })();
 </script>
 
+
+
+
+<!-- CERTIFICATE IMAGE VIEWER -->
+<dialog class="certificate-lightbox" aria-label="Certificate preview">
+  <button class="certificate-lightbox-close" type="button" aria-label="Close certificate preview">×</button>
+  <img class="certificate-lightbox-image" src="" alt="">
+  <p class="certificate-lightbox-hint">Tap outside or × to close</p>
+</dialog>
+
+<script>
+(() => {
+  const viewer = document.querySelector(".certificate-lightbox");
+  const viewerImage = viewer?.querySelector(".certificate-lightbox-image");
+  const closeButton = viewer?.querySelector(".certificate-lightbox-close");
+  const previews = document.querySelectorAll(".certificate-preview");
+  if (!viewer || !viewerImage || !closeButton || typeof viewer.showModal !== "function") return;
+
+  previews.forEach(preview => {
+    preview.addEventListener("click", event => {
+      event.preventDefault();
+      const thumbnail = preview.querySelector("img");
+      viewerImage.src = preview.href;
+      viewerImage.alt = thumbnail?.alt || "Certificate";
+      viewer.showModal();
+      document.body.classList.add("certificate-viewer-open");
+    });
+  });
+
+  const closeViewer = () => {
+    viewer.close();
+    viewerImage.removeAttribute("src");
+    document.body.classList.remove("certificate-viewer-open");
+  };
+
+  closeButton.addEventListener("click", closeViewer);
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) closeViewer();
+  });
+  viewer.addEventListener("close", () => {
+    document.body.classList.remove("certificate-viewer-open");
+    viewerImage.removeAttribute("src");
+  });
+})();
+</script>
 
 </body>
 
