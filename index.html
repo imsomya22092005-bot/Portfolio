@@ -855,6 +855,12 @@
         const skip = document.getElementById("portfolio-opening-skip");
         if (!intro) return;
 
+        // Phones should show the actual portfolio immediately; this intro is desktop-only.
+        if (window.matchMedia("(max-width: 760px)").matches) {
+          intro.remove();
+          return;
+        }
+
         document.body.classList.add("portfolio-intro-active");
         let finished = false;
         let removeTimer;
@@ -871,12 +877,6 @@
         }
 
         if (skip) skip.addEventListener("click", closeIntro);
-
-        // On phones, skip the wide SVG intro so it never covers or crops the page.
-        if (window.matchMedia("(max-width: 760px)").matches) {
-          closeIntro();
-          return;
-        }
 
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.setTimeout(closeIntro, reducedMotion ? 500 : 2300);
