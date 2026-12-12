@@ -8921,3 +8921,112 @@ html.js .portfolio-opening {
     font-size: 74px;
   }
 }
+
+
+/* ================= EDUCATION ART — PREVENT MOBILE CLIPPING ================= */
+@media (max-width: 760px) {
+  .edu-panel-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 8px;
+    left: 62px;
+    right: 12px;
+    overflow: visible;
+  }
+
+  .edu-panel-detail-copy {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .edu-panel-art {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100px;
+    height: 108px;
+    flex: none;
+    margin: 0;
+    transform: none;
+    transform-origin: center;
+  }
+
+  .edu-panel-art-cse .edu-art-orbit-one {
+    width: 88px;
+    height: 54px;
+  }
+
+  .edu-panel-art-cse .edu-art-orbit-two {
+    width: 96px;
+    height: 60px;
+  }
+
+  .edu-panel-art-cse .edu-art-core {
+    width: 48px;
+    height: 48px;
+    font-size: 17px;
+  }
+
+  .edu-panel-art-cse > small {
+    right: 0;
+    bottom: 0;
+    font-size: 5px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 68px;
+    line-height: .9;
+    text-shadow: 4px 6px 0 rgba(255,255,255,.45);
+  }
+
+  .edu-panel-art-twelve > small,
+  .edu-panel-art-ten > small {
+    right: 0;
+    bottom: 9px;
+    font-size: 5px;
+  }
+
+  .edu-panel-art-twelve > i,
+  .edu-panel-art-ten > i {
+    inset: 12px 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .edu-panel-detail {
+    left: 58px;
+    right: 10px;
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 6px;
+  }
+
+  .edu-panel-art {
+    width: 88px;
+    height: 100px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 62px;
+  }
+}
+
+@media (max-width: 360px) {
+  .edu-panel-detail {
+    left: 54px;
+    right: 8px;
+    grid-template-columns: minmax(0, 1fr) 78px;
+    gap: 4px;
+  }
+
+  .edu-panel-art {
+    width: 78px;
+    height: 92px;
+  }
+
+  .edu-panel-art-twelve > span,
+  .edu-panel-art-ten > span {
+    font-size: 56px;
+  }
+}
