@@ -4591,16 +4591,6 @@ flex-direction: column;
 }
 
 
-/* Mobile: bypass the oversized desktop-only opening animation entirely. */
-@media (max-width: 760px) {
-  .portfolio-opening {
-    display: none !important;
-  }
-  body.portfolio-intro-active {
-    overflow: auto !important;
-  }
-}
-
 /* ================= VIDEO-MATCH PORTFOLIO INTRO ================= */
 body.portfolio-intro-active { overflow: hidden; }
 .portfolio-opening {
@@ -4714,7 +4704,7 @@ html.js .portfolio-opening {
 @keyframes intro-reflection-show { to { opacity: .9; } }
 
 @media (max-width: 700px) {
-    .portfolio-opening svg { width: 125vw; }
+    .portfolio-opening svg { width: 96vw; max-width: 1240px; }
     .portfolio-opening .intro-letter,
     .portfolio-opening .intro-reflection-letter { font-size: 150px; }
 }
