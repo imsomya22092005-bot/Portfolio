@@ -4591,6 +4591,16 @@ flex-direction: column;
 }
 
 
+/* Mobile: bypass the oversized desktop-only opening animation entirely. */
+@media (max-width: 760px) {
+  .portfolio-opening {
+    display: none !important;
+  }
+  body.portfolio-intro-active {
+    overflow: auto !important;
+  }
+}
+
 /* ================= VIDEO-MATCH PORTFOLIO INTRO ================= */
 body.portfolio-intro-active { overflow: hidden; }
 .portfolio-opening {
