@@ -9132,3 +9132,17 @@ html.js .portfolio-opening {
   letter-spacing: .015em;
   color: #a7657c;
 }
+
+/* ABOUT — make the same heading stretch respond directly to each heading */
+.about-carousel-slide h3 {
+  display: inline-block;
+  width: fit-content;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), letter-spacing .38s ease, color .38s ease;
+}
+.about-carousel-slide h3:hover {
+  transform: scaleX(1.09);
+  letter-spacing: .015em;
+  color: #a7657c;
+}
