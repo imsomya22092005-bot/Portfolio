@@ -9122,3 +9122,13 @@ html.js .portfolio-opening {
   background: #f4eee4;
 }
 .visual-fable .visual-index { color: #47372f; }
+
+/* ABOUT CAROUSEL — consistent heading stretch on every card */
+.about-carousel-slide h3 {
+  transition: letter-spacing .3s ease, color .3s ease;
+}
+.about-carousel-slide:hover h3,
+.about-carousel-slide:focus-within h3 {
+  letter-spacing: .015em;
+  color: #a7657c;
+}
