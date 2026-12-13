@@ -9442,3 +9442,73 @@ body.theme-dark .theme-pull-bead {
 body.theme-dark .theme-pull-cord {
   background: linear-gradient(90deg, rgba(255,255,255,.2), #d8c3a8 42%, #fff7e8 70%, #a88a70);
 }
+
+
+/* DARK THEME — REMOVE THE LEFTOVER COOL BLUE / PINK CARD SURFACES */
+body.theme-dark .education-chapters,
+body.theme-dark .education-chapters .education-panels {
+  background: #211b22 !important;
+}
+body.theme-dark .education-chapters .edu-panel,
+body.theme-dark .education-chapters .edu-panel:nth-child(2),
+body.theme-dark .education-chapters .edu-panel:nth-child(3),
+body.theme-dark .education-chapters .edu-panel.is-active {
+  background: linear-gradient(145deg, #302630 0%, #29212b 58%, #241e27 100%) !important;
+  border-color: rgba(210, 174, 188, .22) !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.22) !important;
+}
+body.theme-dark .education-chapters .edu-panel-rail {
+  background: transparent !important;
+  border-color: rgba(210,174,188,.16) !important;
+  color: #c69aaa !important;
+}
+body.theme-dark .education-chapters .edu-panel-art,
+body.theme-dark .education-chapters .edu-panel-art * {
+  border-color: rgba(211,177,190,.24) !important;
+}
+body.theme-dark .education-chapters .edu-panel-art {
+  filter: saturate(.58) brightness(.78);
+}
+body.theme-dark .education-chapters .edu-panel-art::before,
+body.theme-dark .education-chapters .edu-panel-art::after {
+  border-color: rgba(202,157,177,.2) !important;
+}
+body.theme-dark .project-showcase,
+body.theme-dark .project-stack {
+  background: transparent !important;
+}
+body.theme-dark .project-showcase .project-slide,
+body.theme-dark .project-showcase .project-slide.is-active {
+  background: linear-gradient(145deg, #302630 0%, #29212b 58%, #241e27 100%) !important;
+  border-color: rgba(210,174,188,.2) !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.22) !important;
+}
+body.theme-dark .project-showcase .project-details,
+body.theme-dark .project-showcase .project-meta,
+body.theme-dark .project-showcase .project-tech {
+  background: transparent !important;
+}
+body.theme-dark .project-showcase .project-details h3,
+body.theme-dark .project-showcase .project-description,
+body.theme-dark .project-showcase .project-kicker,
+body.theme-dark .project-showcase .project-number {
+  color: #eee2e7 !important;
+}
+body.theme-dark .project-showcase .project-tech span {
+  color: #d7c2cc !important;
+  background: #382d39 !important;
+  border-color: rgba(210,174,188,.24) !important;
+}
+body.theme-dark .project-showcase .project-status {
+  color: #e0b5c4 !important;
+  background: #382936 !important;
+  border-color: rgba(210,174,188,.3) !important;
+}
+body.theme-dark .project-showcase .project-visual {
+  background: #171319 !important;
+  border-color: rgba(210,174,188,.18) !important;
+}
+/* Keep actual project screenshots in their original colors. */
+body.theme-dark .project-showcase .project-screenshot {
+  filter: none !important;
+}
