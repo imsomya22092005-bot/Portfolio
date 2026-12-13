@@ -117,6 +117,15 @@
     <section class="intro intro-redesign" id="home">
     <div class="hero-grain" aria-hidden="true"></div>
 
+    <div class="theme-pull" id="theme-pull" aria-label="Theme switch">
+        <span class="theme-pull-hint" id="theme-pull-hint">PULL TO CHANGE THE MOOD</span>
+        <button class="theme-pull-handle" id="theme-pull-handle" type="button"
+                aria-label="Pull to switch to dark theme" aria-pressed="false">
+            <span class="theme-pull-cord" aria-hidden="true"></span>
+            <span class="theme-pull-bead" aria-hidden="true"></span>
+        </button>
+    </div>
+
     <div class="hero-layout">
         <div class="intro-content hero-copy">
             <p class="intro-tag"><span class="hero-status-dot"></span> THOUGHTFUL INTERFACES <i>/</i> PURPOSEFUL CODE</p>
@@ -1176,6 +1185,82 @@
     document.body.classList.remove("certificate-viewer-open");
     viewerImage.removeAttribute("src");
   });
+})();
+</script>
+
+
+<script>
+(() => {
+  const rig = document.getElementById("theme-pull");
+  const handle = document.getElementById("theme-pull-handle");
+  const hint = document.getElementById("theme-pull-hint");
+  if (!rig || !handle || rig.dataset.ready) return;
+  rig.dataset.ready = "true";
+
+  let startY = 0, distance = 0, dragging = false, moved = false;
+  const threshold = 62;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function syncTheme() {
+    const dark = document.body.classList.contains("theme-dark");
+    handle.setAttribute("aria-pressed", String(dark));
+    handle.setAttribute("aria-label", dark ? "Pull to switch to light theme" : "Pull to switch to dark theme");
+    if (hint) hint.textContent = dark ? "PULL FOR LIGHT MODE" : "PULL FOR DARK MODE";
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle("theme-dark");
+    syncTheme();
+  }
+
+  function resetPull() {
+    rig.style.setProperty("--pull-extra", "0px");
+    rig.classList.remove("is-pulling");
+    dragging = false;
+    distance = 0;
+  }
+
+  handle.addEventListener("pointerdown", event => {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    dragging = true;
+    moved = false;
+    startY = event.clientY;
+    distance = 0;
+    rig.classList.add("is-pulling");
+    handle.setPointerCapture(event.pointerId);
+  });
+
+  handle.addEventListener("pointermove", event => {
+    if (!dragging) return;
+    distance = Math.max(0, Math.min(112, event.clientY - startY));
+    if (distance > 5) moved = true;
+    rig.style.setProperty("--pull-extra", distance + "px");
+    rig.classList.toggle("pull-ready", distance >= threshold);
+  });
+
+  handle.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    const shouldToggle = distance >= threshold;
+    rig.classList.remove("pull-ready");
+    if (shouldToggle) toggleTheme();
+    resetPull();
+  });
+
+  handle.addEventListener("pointercancel", resetPull);
+  handle.addEventListener("lostpointercapture", () => {
+    if (dragging) resetPull();
+  });
+
+  handle.addEventListener("click", event => {
+    if (moved) {
+      event.preventDefault();
+      moved = false;
+      return;
+    }
+    toggleTheme();
+  });
+
+  syncTheme();
 })();
 </script>
 
