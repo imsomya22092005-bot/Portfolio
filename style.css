@@ -9146,3 +9146,125 @@ html.js .portfolio-opening {
   letter-spacing: .015em;
   color: #a7657c;
 }
+
+
+/* ================= CONTACT ORBIT — BALANCED EDITORIAL COMPOSITION ================= */
+.contact-scroll-story .contact-clean-orbit {
+    top: 80%;
+}
+.contact-scroll-story .contact-orbit {
+    --orbit-radius: min(24vw, 270px);
+}
+.contact-orbit-side-note {
+    position: absolute;
+    z-index: 4;
+    top: 80%;
+    width: min(220px, 18vw);
+    transform: translateY(-50%);
+    color: #80616d;
+    pointer-events: auto;
+}
+.contact-orbit-side-note-left {
+    left: clamp(34px, 8vw, 132px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.contact-orbit-side-note-left .contact-note-rule {
+    display: block;
+    width: 1px;
+    height: 76px;
+    flex: 0 0 1px;
+    background: linear-gradient(to bottom, transparent, #c88f9b 22%, #c88f9b 78%, transparent);
+}
+.contact-orbit-side-note-left p {
+    margin: 0;
+    color: #9b7482;
+    font: 700 9px/1.9 Arial, sans-serif;
+    letter-spacing: .18em;
+}
+.contact-orbit-side-note-left em {
+    color: #684b55;
+    font-style: normal;
+}
+.contact-orbit-side-note-right {
+    right: clamp(34px, 8vw, 132px);
+    max-width: 220px;
+}
+.contact-note-kicker {
+    display: block;
+    margin-bottom: 14px;
+    color: #b17b8e;
+    font: 700 9px/1.4 Arial, sans-serif;
+    letter-spacing: .2em;
+}
+.contact-orbit-side-note-right p {
+    margin: 0 0 16px;
+    color: #755965;
+    font: 400 clamp(16px, 1.45vw, 20px)/1.55 'Cormorant Garamond', Georgia, serif;
+}
+.contact-orbit-side-note-right a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #c99aaa;
+    color: #9d5f77;
+    font: 700 9px/1.4 Arial, sans-serif;
+    letter-spacing: .14em;
+    text-decoration: none;
+    transition: gap .25s ease, color .25s ease;
+}
+.contact-orbit-side-note-right a:hover {
+    gap: 18px;
+    color: #633b4b;
+}
+.contact-orbit-side-note-right a:focus-visible {
+    outline: 2px solid #9d5f77;
+    outline-offset: 5px;
+}
+.contact-scroll-story::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 80%;
+    left: 50%;
+    width: min(66vw, 850px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(200, 143, 155, .12);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+@media (max-width: 1050px) {
+    .contact-orbit-side-note {
+        width: min(190px, 17vw);
+    }
+    .contact-orbit-side-note-left { left: 3.5vw; }
+    .contact-orbit-side-note-right { right: 3.5vw; }
+}
+@media (max-width: 760px) {
+    .contact-scroll-story .contact-orbit {
+        --orbit-radius: min(27vw, 155px);
+    }
+    .contact-orbit-side-note {
+        top: 91%;
+        width: 42%;
+        transform: translateY(-50%);
+    }
+    .contact-orbit-side-note-left {
+        left: 7%;
+        gap: 9px;
+    }
+    .contact-orbit-side-note-left .contact-note-rule { height: 54px; }
+    .contact-orbit-side-note-left p { font-size: 7px; letter-spacing: .1em; }
+    .contact-orbit-side-note-right { right: 7%; }
+    .contact-note-kicker { margin-bottom: 7px; font-size: 7px; }
+    .contact-orbit-side-note-right p { margin-bottom: 8px; font-size: 14px; }
+    .contact-orbit-side-note-right a { font-size: 7px; }
+    .contact-scroll-story::after { top: 80%; width: 94vw; }
+}
+@media (max-width: 390px) {
+    .contact-orbit-side-note-left p { font-size: 6px; }
+    .contact-orbit-side-note-right p { font-size: 12px; }
+}
