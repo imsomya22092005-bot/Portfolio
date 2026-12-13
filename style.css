@@ -9512,3 +9512,65 @@ body.theme-dark .project-showcase .project-visual {
 body.theme-dark .project-showcase .project-screenshot {
   filter: none !important;
 }
+
+
+/* DARK THEME — NEUTRALIZE PINK TINT ON EDUCATION + PROJECT SURFACES */
+body.theme-dark .education-chapters .education-panels .edu-panel,
+body.theme-dark .education-chapters .education-panels .edu-panel:nth-child(2),
+body.theme-dark .education-chapters .education-panels .edu-panel:nth-child(3),
+body.theme-dark .education-chapters .education-panels .edu-panel.is-active {
+  background: #28242b !important;
+  background-image: none !important;
+  border-color: #49404b !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.28) !important;
+}
+body.theme-dark .education-chapters .edu-panel-art {
+  background: transparent !important;
+  filter: none !important;
+}
+body.theme-dark .education-chapters .edu-art-core {
+  background: radial-gradient(circle at 30% 25%, #514956 0%, #302a35 72%) !important;
+  border-color: #766a7a !important;
+  color: #eee5eb !important;
+  box-shadow: inset 0 0 0 7px rgba(255,255,255,.035), 0 12px 26px rgba(0,0,0,.28) !important;
+}
+body.theme-dark .education-chapters .edu-art-orbit,
+body.theme-dark .education-chapters .edu-panel-art i,
+body.theme-dark .education-chapters .edu-panel-art b {
+  border-color: rgba(190,180,197,.3) !important;
+}
+body.theme-dark .education-chapters .edu-panel-art-twelve > span,
+body.theme-dark .education-chapters .edu-panel-art-ten > span {
+  color: rgba(207,198,211,.72) !important;
+  text-shadow: 8px 12px 0 rgba(0,0,0,.18) !important;
+}
+body.theme-dark .project-showcase .project-slide,
+body.theme-dark .project-showcase .project-slide.is-active {
+  background: #28242b !important;
+  background-image: none !important;
+  border-color: #49404b !important;
+  box-shadow: 0 18px 42px rgba(0,0,0,.28) !important;
+}
+body.theme-dark .project-showcase .project-details,
+body.theme-dark .project-showcase .project-meta,
+body.theme-dark .project-showcase .project-tech,
+body.theme-dark .project-showcase .project-visual {
+  background: transparent !important;
+  background-image: none !important;
+}
+body.theme-dark .project-showcase .project-visual {
+  background: #17151a !important;
+  border-color: #403944 !important;
+}
+body.theme-dark .project-showcase .project-visual::before,
+body.theme-dark .project-showcase .project-visual::after {
+  border-color: rgba(190,180,197,.12) !important;
+}
+body.theme-dark .project-showcase .project-tech span,
+body.theme-dark .project-showcase .project-status {
+  background: #34303a !important;
+  border-color: #514956 !important;
+}
+body.theme-dark .project-showcase .project-screenshot {
+  filter: none !important;
+}
