@@ -9268,3 +9268,177 @@ html.js .portfolio-opening {
     .contact-orbit-side-note-left p { font-size: 6px; }
     .contact-orbit-side-note-right p { font-size: 12px; }
 }
+
+
+/* ================= REAL PULL-CORD THEME SWITCH ================= */
+.theme-pull {
+  --pull-extra: 0px;
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  right: clamp(34px, 6.8vw, 108px);
+  width: 44px;
+  height: calc(clamp(126px, 17vh, 158px) + var(--pull-extra));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: height .48s cubic-bezier(.2,.8,.2,1);
+}
+.theme-pull-hint {
+  position: absolute;
+  top: 15px;
+  right: 28px;
+  width: max-content;
+  color: #a57987;
+  font: 700 7px/1.4 "Courier New", monospace;
+  letter-spacing: .17em;
+  opacity: .72;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+.theme-pull-handle {
+  position: absolute;
+  inset: 0 auto 0;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-pull-handle:active { cursor: grabbing; }
+.theme-pull-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: calc(100% - 13px);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  background: linear-gradient(90deg, rgba(94,69,76,.22), #b99b91 42%, #fff1e8 70%, #8c7370);
+  box-shadow: 1px 0 2px rgba(62,39,45,.13);
+}
+.theme-pull-bead {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 15px;
+  height: 21px;
+  border-radius: 48% 48% 45% 45%;
+  transform: translateX(-50%) rotate(5deg);
+  background:
+    radial-gradient(ellipse at 31% 23%, rgba(255,255,255,.98) 0 5%, transparent 25%),
+    linear-gradient(105deg, #72534a 0%, #d5b49a 22%, #fff0d8 43%, #a77e64 68%, #5e4541 100%);
+  border: 1px solid rgba(91,63,57,.42);
+  box-shadow: 2px 4px 7px rgba(72,48,52,.2), inset 0 1px 2px rgba(255,255,255,.75);
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+.theme-pull-handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 27px;
+  height: 28px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.theme-pull:not(.is-pulling) .theme-pull-handle {
+  animation: pull-cord-sway 4.8s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+.theme-pull-handle:hover .theme-pull-bead,
+.theme-pull.pull-ready .theme-pull-bead {
+  box-shadow: 2px 5px 10px rgba(72,48,52,.3), 0 0 0 5px rgba(185,137,149,.11), inset 0 1px 2px rgba(255,255,255,.8);
+}
+.theme-pull.pull-ready .theme-pull-bead { transform: translateX(-50%) scale(1.08); }
+.theme-pull-handle:focus-visible {
+  outline: 2px solid #a9657c;
+  outline-offset: 3px;
+  border-radius: 20px;
+}
+@keyframes pull-cord-sway {
+  0%, 100% { transform: rotate(0deg); }
+  24% { transform: rotate(1.3deg); }
+  52% { transform: rotate(-.9deg); }
+  76% { transform: rotate(.5deg); }
+}
+.theme-pull.is-pulling .theme-pull-handle { animation: none; }
+.theme-pull.is-pulling .theme-pull-cord { box-shadow: 1px 0 3px rgba(62,39,45,.22); }
+.theme-pull.is-pulling .theme-pull-bead { transform: translateX(-50%) rotate(0) scale(1.05); }
+
+@media (max-width: 760px) {
+  .theme-pull { right: 5.5%; height: calc(112px + var(--pull-extra)); }
+  .theme-pull-hint { top: 12px; right: 25px; font-size: 6px; }
+  .theme-pull-bead { width: 14px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-pull, .theme-pull-handle, .theme-pull-bead { transition: none !important; animation: none !important; }
+}
+
+/* Full-site night palette — content and imagery remain untouched */
+body.theme-dark {
+  background: #19151a !important;
+  color: #f0e5e9 !important;
+  color-scheme: dark;
+  transition: background-color .65s ease, color .65s ease;
+}
+body.theme-dark .navbar,
+body.theme-dark main > section,
+body.theme-dark .footer,
+body.theme-dark .portfolio-opening {
+  background: #211b22 !important;
+  color: #f0e5e9 !important;
+  border-color: rgba(215,177,190,.2) !important;
+}
+body.theme-dark .intro.intro-redesign {
+  background:
+    radial-gradient(ellipse at 76% 46%, rgba(111,65,83,.34) 0%, transparent 42%),
+    linear-gradient(115deg, #211a22 0%, #241c25 54%, #30212d 100%) !important;
+}
+body.theme-dark :is(h1,h2,h3,h4,p,li,span,small,strong,label,a) {
+  color: #eee2e7 !important;
+}
+body.theme-dark :is(.hero-name-accent,.hero-period,.about-archive-heading h2 em,
+  .certificates-heading h2 em,.education-heading h2 em,.hero-role,
+  .intro-tag,.about-eyebrow,.certificates-eyebrow,.education-eyebrow,
+  .hero-footnote,.hero-side-note,.contact-note-kicker) {
+  color: #d99caf !important;
+}
+body.theme-dark :is(.about-intro-card,.about-note-card,.about-society-card,
+  .edu-panel,.certificate-preview,.project-card,.hero-float-card,
+  .contact-orbit-center,.contact-orbit-side-note) {
+  background-color: #2b222c !important;
+  border-color: rgba(220,176,192,.22) !important;
+}
+body.theme-dark :is(.intro-description,.about-intro-copy,.about-note-card p,
+  .about-society-card p,.certificates-intro,.certificate-copy > p:last-child,
+  .contact-orbit-side-note-right p,.hero-role) {
+  color: #cbb9c2 !important;
+}
+body.theme-dark :is(.btn,.about-carousel-button,.edu-panel-trigger) {
+  background-color: #382936 !important;
+  border-color: #95677b !important;
+  color: #fff0f4 !important;
+}
+body.theme-dark .theme-pull-hint { color: #e0aabb !important; }
+body.theme-dark .hero-photo-frame { border-color: rgba(229,190,202,.4) !important; }
+body.theme-dark .hero-backdrop-word { color: rgba(226,184,199,.09) !important; }
+body.theme-dark .hero-grain { opacity: .1; }
+body.theme-dark .hero-orbit { border-color: rgba(219,166,185,.25) !important; }
+body.theme-dark .hero-bottom-bar { border-color: rgba(219,166,185,.22) !important; }
+body.theme-dark .about-carousel-button:hover,
+body.theme-dark .btn:hover { background-color: #604052 !important; }
+body.theme-dark .contact-scroll-story::after { border-color: rgba(219,166,185,.16) !important; }
+body.theme-dark .theme-pull-bead {
+  background:
+    radial-gradient(ellipse at 31% 23%, #fff 0 5%, transparent 25%),
+    linear-gradient(105deg, #b38b62 0%, #f3d7a8 38%, #fff4d8 52%, #8d6549 100%);
+}
+body.theme-dark .theme-pull-cord {
+  background: linear-gradient(90deg, rgba(255,255,255,.2), #d8c3a8 42%, #fff7e8 70%, #a88a70);
+}
