@@ -9574,3 +9574,51 @@ body.theme-dark .project-showcase .project-status {
 body.theme-dark .project-showcase .project-screenshot {
   filter: none !important;
 }
+
+
+/* NIGHT THEME — FORCE THE ABOUT CAROUSEL CARDS OFF THEIR LIGHT PAPER GRADIENTS */
+body.theme-dark .about-carousel .about-carousel-track > .about-carousel-slide,
+body.theme-dark .about-carousel .about-carousel-track > .about-intro-card,
+body.theme-dark .about-carousel .about-carousel-track > .about-note-card,
+body.theme-dark .about-carousel .about-carousel-track > .about-society-card {
+  background: #2b272e !important;
+  background-image: none !important;
+  border-color: #514852 !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.32) !important;
+}
+body.theme-dark .about-carousel .about-carousel-slide .about-note-doodle,
+body.theme-dark .about-carousel .about-carousel-slide .about-note-stamp,
+body.theme-dark .about-carousel .about-carousel-slide .about-tape {
+  opacity: .28 !important;
+}
+body.theme-dark .about-carousel .about-carousel-slide .about-note-index,
+body.theme-dark .about-carousel .about-carousel-slide .about-note-kicker,
+body.theme-dark .about-carousel .about-carousel-slide .about-society-top,
+body.theme-dark .about-carousel .about-carousel-slide .about-society-foot {
+  color: #c9b9c6 !important;
+}
+body.theme-dark .about-carousel .about-carousel-slide .about-handwritten,
+body.theme-dark .about-carousel .about-carousel-slide h3,
+body.theme-dark .about-carousel .about-carousel-slide p,
+body.theme-dark .about-carousel .about-carousel-slide .about-signoff {
+  color: #eee5ec !important;
+}
+
+/* NIGHT THEME — PROJECT SLIDE IS THE CARD SURFACE */
+body.theme-dark #projects .project-showcase .project-stack > .project-slide,
+body.theme-dark #projects .project-showcase .project-stack > .project-slide.is-active {
+  background: #2b272e !important;
+  background-image: none !important;
+  border-color: #514852 !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.32) !important;
+}
+body.theme-dark #projects .project-showcase .project-details,
+body.theme-dark #projects .project-showcase .project-meta,
+body.theme-dark #projects .project-showcase .project-tech {
+  background: transparent !important;
+  background-image: none !important;
+}
+body.theme-dark #projects .project-showcase .project-visual {
+  background: #17151a !important;
+  border-color: #403944 !important;
+}
