@@ -9622,3 +9622,34 @@ body.theme-dark #projects .project-showcase .project-visual {
   background: #17151a !important;
   border-color: #403944 !important;
 }
+
+
+/* MOBILE HERO — KEEP THE PULL CORD CLEAR OF THE TWO-LINE INTRO TAG */
+@media (max-width: 760px) {
+  .theme-pull {
+    right: 5.5%;
+    height: calc(54px + var(--pull-extra));
+  }
+  .intro.intro-redesign .intro-tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 7px;
+    row-gap: 3px;
+    width: calc(100% - 58px);
+    max-width: calc(100% - 58px);
+    white-space: normal;
+    line-height: 1.65;
+  }
+  .intro.intro-redesign .intro-tag i {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 390px) {
+  .intro.intro-redesign .intro-tag {
+    width: calc(100% - 52px);
+    max-width: calc(100% - 52px);
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+}
