@@ -9653,3 +9653,19 @@ body.theme-dark #projects .project-showcase .project-visual {
     letter-spacing: .12em;
   }
 }
+
+
+/* MOBILE: MOVE THE PULL CORD TO THE OUTER EDGE, CLEAR OF THE HERO TAGLINE */
+@media (max-width: 760px) {
+  .intro.intro-redesign .theme-pull {
+    right: 1% !important;
+    width: 28px !important;
+    height: calc(112px + var(--pull-extra)) !important;
+  }
+  .intro.intro-redesign .theme-pull-handle {
+    width: 28px !important;
+  }
+  .intro.intro-redesign .theme-pull-hint {
+    display: none !important;
+  }
+}
